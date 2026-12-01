@@ -207,6 +207,7 @@ open "$APP_BUNDLE_PATH" >/dev/null 2>&1 || true
           headers: {
             "User-Agent": `ChordVox-Updater/${app.getVersion()}`,
             Accept: "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2026-03-10",
           },
           timeout: 8000,
         },
