@@ -26,7 +26,7 @@
   <a href="https://chordvox.com/?lang=zh&utm_source=github&utm_medium=readme_zh&utm_campaign=hero_nav">官方网站</a> ·
   <a href="#为什么选择-chordvox">省钱与竞品对比</a> ·
   <a href="https://github.com/GravityPoet/ChordVox/discussions">社区讨论区</a> ·
-  <a href="#社群与支持">QQ 交流群 / Telegram</a>
+  <a href="#加入用户交流群">QQ 交流群 / Telegram</a>
 </p>
 
 <img src="assets/chordvox-demo-zh-v35.webp" alt="ChordVox 中文动态演示：键盘打字对比 AI 语音说完直接上屏" width="100%" />
@@ -103,6 +103,16 @@
 
 ---
 
+## 加入用户交流群
+
+<p align="center">
+  <strong>扫码加入 ChordVox QQ 交流群</strong><br />
+  安装配置遇到问题、获取新版动态或提功能建议，欢迎直接扫码进群交流（也可关注 <a href="https://t.me/chordvox6">Telegram 频道</a>）<br /><br />
+  <img src="assets/chordvox-qq-group-qr.jpg" alt="ChordVox QQ 交流群二维码" width="180" />
+</p>
+
+---
+
 ## 适用人群与场景
 
 - **软件工程师与 AI 编程重度用户：** 在 Cursor、VS Code、终端里直接口述长 Prompt、PR 说明、代码审查意见与技术方案，配合专业自定义词典稳住代码与架构名词准确率。
@@ -174,12 +184,6 @@ npm run dev
 - **Telegram 频道：** [t.me/chordvox6](https://t.me/chordvox6) — 版本更新、使用技巧与反馈
 - **问题反馈与需求建议：** [GitHub Issues](https://github.com/GravityPoet/ChordVox/issues)
 - **联系邮箱：** gravitypoet&#64;icloud.com
-
-<p align="center">
-  <strong>扫码加入 ChordVox QQ 交流群</strong><br />
-  使用问题、版本更新与功能建议，欢迎直接扫码进群交流<br /><br />
-  <img src="assets/chordvox-qq-group-qr.jpg" alt="ChordVox QQ 交流群二维码" width="180" />
-</p>
 
 <div align="center">
 
