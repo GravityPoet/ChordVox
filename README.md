@@ -6,7 +6,7 @@
 
 <h1>ChordVox</h1>
 
-<p><strong>"Your voice is the fastest keyboard."</strong><br/>Local-first AI voice input for macOS, Windows &amp; Linux — free offline speech-to-text, AI polish, and auto-paste right at your cursor without $144/yr cloud lock-in.</p>
+<p><strong>"Your voice is the fastest keyboard."</strong><br/>Local-first AI voice input for macOS, Windows &amp; Linux — free offline speech-to-text, AI polish, and instant input in any app with zero window switching (no $144/yr cloud lock-in).</p>
 
 <p>Free forever unlimited offline speech-to-text · Audio stays on your device in local mode · Pro AI polish, BYOK &amp; local LLMs</p>
 
@@ -29,7 +29,7 @@
   <a href="https://t.me/chordvox6">Telegram Community</a>
 </p>
 
-<img src="assets/chordvox-demo-en-v35.webp" alt="ChordVox side-by-side demo comparing manual keyboard typing against instant AI voice input pasted directly at the cursor" width="100%" />
+<img src="assets/chordvox-demo-en-v35.webp" alt="ChordVox side-by-side demo comparing manual keyboard typing against instant AI voice input in any app" width="100%" />
 
 </div>
 
@@ -47,7 +47,7 @@ Built-in OS dictation leaves filler words and broken punctuation behind. Cloud A
 | --- | --- | --- | --- | --- |
 | **Desktop Platforms** | **macOS 14+ (Apple Silicon), Windows 10/11 x64, Linux x64** | OS-locked | macOS, Windows *(No Linux)* | macOS, Windows *(No Linux)* |
 | **Offline & Audio Privacy** | **100% offline local mode** (audio stays on device) | Often cloud-assisted | Cloud-dependent core workflow | Local-first + optional cloud |
-| **Free Tier** | **Unlimited local STT forever** + auto-paste + dictionary | Raw text only | 2,000–8,000 words/week cap | Unlimited local Whisper (2 basic modes) |
+| **Free Tier** | **Unlimited local STT forever** + instant input in any app + dictionary | Raw text only | 2,000–8,000 words/week cap | Unlimited local Whisper (2 basic modes) |
 | **AI Polish & Model Control** | **BYOK** (OpenAI, Claude, Gemini, Groq, Cerebras, OpenRouter) + **Local GGUF LLMs** | None | Vendor-locked cloud models | Built-in + BYOK |
 | **Pro Pricing** *(checked Dec 2026)* | **$2.99/mo · $27.99/yr · $37.99 v1.x lifetime** | Free *(no AI polish)* | **$15–$30/mo ($144/yr)** | **$8.49/mo ($84.99/yr · $249.99 lifetime)** |
 
@@ -61,7 +61,7 @@ Full side-by-side breakdowns (with official pricing sources): [ChordVox vs. Wisp
 
 ## Core Capabilities
 
-- **Speak once, paste polished text straight at your cursor.** Trigger your hotkey inside VS Code, Cursor, Slack, Notion, browsers, terminals, or chat apps—speak naturally, and ChordVox inserts the finished text where your cursor sits with zero window switching. Native OS hooks (Swift/AppleScript on macOS, low-level keyboard hooks on Windows, XTest/ydotool on Linux) preserve failed pastes in local history so you never lose a dictation.
+- **Speak once, type straight into any app (zero window switching).** Trigger your hotkey inside VS Code, Cursor, Slack, Notion, browsers, terminals, or chat apps—speak naturally, and your finished text appears right where you're typing with no copy-paste or window switching. Native OS hooks (Swift/AppleScript on macOS, low-level keyboard hooks on Windows, XTest/ydotool on Linux) preserve failed deliveries in local history so you never lose a dictation.
 - **Unlimited offline transcription with zero Python setup.** Built-in native engines—`whisper.cpp` (Large, Turbo, and Chinese-optimized BELLE Whisper), NVIDIA `Parakeet`, Alibaba `Paraformer`, IBM `Granite Speech`, and `Cohere Transcribe`—run directly on your CPU/GPU. Supports **58+ speech languages**, **10 UI languages**, a custom domain dictionary for code/medical/legal terms, and locally encrypted history.
 - **Turn rough speech into send-ready prose with BYOK or local LLMs (Pro).** Strip filler words, fix self-corrections, translate on the fly, or switch into assistant mode (*"Hi ChordVox, draft a polite decline..."*). Connect your own OpenAI, Anthropic Claude, Google Gemini, Groq, Cerebras, or OpenRouter keys—or stay 100% offline with local `Qwen`, `Mistral`, or `Llama` GGUF models via bundled `llama.cpp`. Assign separate hotkeys per workflow and batch-transcribe local audio/video files.
 
@@ -89,14 +89,14 @@ Prefer automatic OS detection? Use [chordvox.com/download](https://chordvox.com/
 
 Open ChordVox, grant microphone and input/accessibility permission when prompted, choose a local engine (`Parakeet`, `Paraformer`, or `Whisper`) inside onboarding, and set your trigger mode (**tap to start/stop** or **hold to talk**).
 
-### 3. Speak & Verify Your First Paste
+### 3. Speak & See It Land Instantly
 
 Click into any text box (Notes, VS Code, Slack, or a browser), trigger your hotkey, speak one sentence, and release:
 
 ```text
 [1] Press hotkey       -> Nebula overlay pulses "Listening..."
 [2] Speak & release    -> Local engine transcribes on-device (0 audio uploaded)
-[3] Instant delivery   -> Text pastes directly at your blinking cursor
+[3] Instant input      -> Text appears right inside the app you are using
 ```
 
 **macOS blocked on first launch?** Because ChordVox is distributed outside the App Store with a stable self-signed certificate, click **Done**, open **System Settings → Privacy & Security → Security**, and click **Open Anyway** (no terminal script needed; see full platform steps below).
@@ -110,7 +110,7 @@ Start with unlimited offline dictation at **$0 forever**—no credit card, no wo
 | Capability | **Free Edition (`$0` Forever)** | **Pro Edition** |
 | --- | --- | --- |
 | Local offline speech-to-text (`whisper.cpp`, `Parakeet`, `Paraformer`, `Granite`, `Cohere`) | ✅ Unlimited, free forever | ✅ Included |
-| Instant auto-paste at cursor, custom dictionary & local history | ✅ Included *(no signup)* | ✅ Included |
+| Direct input in any app (zero window switching), custom dictionary & local history | ✅ Included *(no signup)* | ✅ Included |
 | AI text polishing, punctuation, restructuring & rewriting | — *(Raw transcript only)* | ✅ Included |
 | BYOK (OpenAI, Claude, Gemini, Groq, Cerebras, OpenRouter) & Local GGUF LLMs | — *(Built-in STT only)* | ✅ Included |
 | Batch audio / video file transcription | — *(Real-time only)* | ✅ Included |
@@ -150,7 +150,7 @@ flowchart LR
   A["Global Hotkey\n(Tap or Hold)"] --> B["Audio Capture\n(On-Device)"]
   B --> C["Local STT (Free)\nwhisper.cpp · Parakeet\nParaformer · Granite · Cohere"]
   C --> D["AI Polish (Pro)\nBYOK Cloud / Local GGUF"]
-  D --> E["Auto-Paste at Cursor\n(History Fallback on Error)"]
+  D --> E["Type Straight Into Any App\n(Zero Window Switching)"]
 ```
 
 - **Local STT Engines (Free Forever):** `whisper.cpp` (`Large`, `Turbo`, Chinese-optimized `BELLE Whisper`), NVIDIA `Parakeet` (`parakeet-tdt-0.6b-v2/v3` via `sherpa-onnx`), Alibaba `Paraformer` (`paraformer-large-zh` + `ct-transformer` punctuation), IBM `Granite Speech`, `Cohere Transcribe`.
