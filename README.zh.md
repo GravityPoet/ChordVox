@@ -175,14 +175,11 @@ npm run dev
 - **问题反馈与需求建议：** [GitHub Issues](https://github.com/GravityPoet/ChordVox/issues)
 - **联系邮箱：** gravitypoet&#64;icloud.com
 
-<details>
-<summary><strong>扫码加入 ChordVox QQ 交流群</strong></summary>
-
 <p align="center">
+  <strong>扫码加入 ChordVox QQ 交流群</strong><br />
+  使用问题、版本更新与功能建议，欢迎直接扫码进群交流<br /><br />
   <img src="assets/chordvox-qq-group-qr.jpg" alt="ChordVox QQ 交流群二维码" width="180" />
 </p>
-
-</details>
 
 <div align="center">
 
