@@ -6,9 +6,9 @@
 
 <h1>ChordVox AI 语音输入法</h1>
 
-<p><strong>面向 macOS、Windows 与 Linux 的本地优先 AI 语音输入法 —— 自然开口，按需接入最强 AI 润色，文字直达当前光标，告别高价云端订阅与隐私裸奔。</strong></p>
+<p><strong>“你的嘴，就是最快的键盘。”</strong><br/>面向 macOS、Windows 与 Linux 的本地优先 AI 语音输入法 —— 永久免费本地离线转写、AI 智能润色与光标处自动粘贴，告别高价云端订阅与隐私裸奔。</p>
 
-<p>本地离线语音转文字永久免费不限字数 · 本地模式音频不出本机 · 按需解锁 Pro AI 润色、自备模型（BYOK）与本地大模型</p>
+<p>本地离线语音转文字永久免费不限字数 · 本地模式音频不出本机 · Pro 解锁 AI 润色、自备模型（BYOK）与本地大模型</p>
 
 <p>
   <a href="https://github.com/GravityPoet/ChordVox/releases/latest"><img src="https://img.shields.io/github/v/release/GravityPoet/ChordVox?style=flat-square&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=0071e3" alt="最新版本" /></a>
@@ -149,7 +149,7 @@
 flowchart LR
   A["全局快捷键\n（点按 / 按住）"] --> B["本地音频采集\n（设备端）"]
   B --> C["本地语音引擎（免费）\nwhisper.cpp · Parakeet\nParaformer · Granite · Cohere"]
-  C --> D{"可选 AI 润色（Pro）\nBYOK 云模型 / 本地 GGUF"}
+  C --> D["AI 智能润色（Pro）\nBYOK 云模型 / 本地 GGUF"]
   D --> E["光标处自动粘贴\n（失败自动保留历史）"]
 ```
 

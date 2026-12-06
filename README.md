@@ -6,9 +6,9 @@
 
 <h1>ChordVox</h1>
 
-<p><strong>Local-first AI voice input for macOS, Windows &amp; Linux — speak naturally, polish with your choice of AI, and paste straight at your cursor without $144/yr cloud lock-in.</strong></p>
+<p><strong>"Your voice is the fastest keyboard."</strong><br/>Local-first AI voice input for macOS, Windows &amp; Linux — free offline speech-to-text, AI polish, and auto-paste right at your cursor without $144/yr cloud lock-in.</p>
 
-<p>Free forever unlimited offline speech-to-text · Audio stays on your device in local mode · Optional Pro AI polish, BYOK &amp; local LLMs</p>
+<p>Free forever unlimited offline speech-to-text · Audio stays on your device in local mode · Pro AI polish, BYOK &amp; local LLMs</p>
 
 <p>
   <a href="https://github.com/GravityPoet/ChordVox/releases/latest"><img src="https://img.shields.io/github/v/release/GravityPoet/ChordVox?style=flat-square&label=Release&color=0071e3" alt="Latest Release" /></a>
@@ -149,8 +149,8 @@ Start with unlimited offline dictation at **$0 forever**—no credit card, no wo
 flowchart LR
   A["Global Hotkey\n(Tap or Hold)"] --> B["Audio Capture\n(On-Device)"]
   B --> C["Local STT (Free)\nwhisper.cpp · Parakeet\nParaformer · Granite · Cohere"]
-  C --> D{"Optional AI Polish (Pro)\nBYOK Cloud / Local GGUF"}
-  D --> E["Instant Paste at Cursor\n(History Fallback on Error)"]
+  C --> D["AI Polish (Pro)\nBYOK Cloud / Local GGUF"]
+  D --> E["Auto-Paste at Cursor\n(History Fallback on Error)"]
 ```
 
 - **Local STT Engines (Free Forever):** `whisper.cpp` (`Large`, `Turbo`, Chinese-optimized `BELLE Whisper`), NVIDIA `Parakeet` (`parakeet-tdt-0.6b-v2/v3` via `sherpa-onnx`), Alibaba `Paraformer` (`paraformer-large-zh` + `ct-transformer` punctuation), IBM `Granite Speech`, `Cohere Transcribe`.
