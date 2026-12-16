@@ -33,8 +33,8 @@
 
 </div>
 
-<p align="center"><a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><strong>Download the full demo with sound</strong></a> · 55 seconds · 4K at 60 fps · MP4, 35.5 MiB<br/>
-<sub>ChordVox transcribed three synthetic voices locally. The input fields are illustrated, and the AI polish example was generated separately with Qwen3.5.</sub></p>
+<p align="center"><a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><strong>Download the full demo with sound</strong></a> · 1 min 16 sec · 4K at 60 fps · MP4, 40.9 MiB<br/>
+<sub>ChordVox transcribed three Qwen3-TTS voices locally. The input fields are illustrated. Qwen3.5 generated the email polish example outside the app.</sub></p>
 
 ---
 

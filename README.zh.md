@@ -33,8 +33,8 @@
 
 </div>
 
-<p align="center"><a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><strong>下载完整有声演示</strong></a> · 55 秒 · 4K 60 帧 · MP4，35.5 MiB<br/>
-<sub>三段合成语音由 ChordVox 在本机转写。输入框为场景示意，AI 润色示例由 Qwen3.5 在应用外生成。</sub></p>
+<p align="center"><a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><strong>下载完整有声演示</strong></a> · 1 分 16 秒 · 4K 60 帧 · MP4，40.9 MiB<br/>
+<sub>ChordVox 在本机转写了三段由 Qwen3-TTS 合成的语音。输入框为场景示意，邮件润色示例由 Qwen3.5 在应用外生成。</sub></p>
 
 ---
 
