@@ -29,7 +29,7 @@
   <a href="#加入用户交流群">QQ 交流群 / Telegram</a>
 </p>
 
-<img src="assets/chordvox-demo-zh-v35.webp" alt="ChordVox 中文动态演示：键盘打字对比 AI 语音说完直接上屏" width="100%" />
+<img src="assets/chordvox-from-silence.webp" alt="ChordVox 30 秒产品宣传片：银色笔记本揭示、真实应用界面、本地语音输入与可搜索转写历史" width="100%" />
 
 </div>
 

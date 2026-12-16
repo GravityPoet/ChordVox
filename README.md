@@ -29,7 +29,7 @@
   <a href="https://t.me/chordvox6">Telegram Community</a>
 </p>
 
-<img src="assets/chordvox-demo-en-v35.webp" alt="ChordVox side-by-side demo comparing manual keyboard typing against instant AI voice input in any app" width="100%" />
+<img src="assets/chordvox-from-silence.webp" alt="ChordVox 30-second product film: a silver laptop reveal, the real ChordVox app, local voice input and searchable transcription history" width="100%" />
 
 </div>
 
