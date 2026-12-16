@@ -24,6 +24,7 @@ function fetchJson(url, redirectCount = 0) {
     const headers = {
       "User-Agent": "OpenWhispr-Downloader",
       Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2026-03-10",
     };
 
     // Use GitHub token if available (increases rate limit from 60 to 5000/hour)
