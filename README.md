@@ -29,11 +29,12 @@
   <a href="https://t.me/chordvox6">Telegram Community</a>
 </p>
 
-<a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><img src="assets/chordvox-from-silence.webp" alt="Download the ChordVox film: choose a recording style, find a local dictation and star it" width="100%" /></a>
+<a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><img src="assets/chordvox-from-silence.webp" alt="Download the ChordVox demo: Silk Wave for a team reply, Aurora Orb for an editing note, and Nebula for an email with AI polish" width="100%" /></a>
 
 </div>
 
-<p align="center"><a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><strong>Download the full demo with sound</strong></a> · 30 seconds · 4K at 60 fps · MP4, 25.4 MiB</p>
+<p align="center"><a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><strong>Download the full demo with sound</strong></a> · 55 seconds · 4K at 60 fps · MP4, 35.5 MiB<br/>
+<sub>ChordVox transcribed three synthetic voices locally. The input fields are illustrated, and the AI polish example was generated separately with Qwen3.5.</sub></p>
 
 ---
 

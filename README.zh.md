@@ -29,11 +29,12 @@
   <a href="#加入用户交流群">QQ 交流群 / Telegram</a>
 </p>
 
-<a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><img src="assets/chordvox-from-silence.webp" alt="下载 ChordVox 完整宣传片：切换录音动效，搜索并收藏本地转写记录" width="100%" /></a>
+<a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><img src="assets/chordvox-from-silence.webp" alt="下载 ChordVox 演示：用流光声波回复团队消息，用极光球记录剪辑意见，用星云口述邮件并查看 AI 润色示例" width="100%" /></a>
 
 </div>
 
-<p align="center"><a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><strong>下载完整有声演示</strong></a> · 30 秒 · 4K 60 帧 · MP4，25.4 MiB</p>
+<p align="center"><a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4"><strong>下载完整有声演示</strong></a> · 55 秒 · 4K 60 帧 · MP4，35.5 MiB<br/>
+<sub>三段合成语音由 ChordVox 在本机转写。输入框为场景示意，AI 润色示例由 Qwen3.5 在应用外生成。</sub></p>
 
 ---
 
