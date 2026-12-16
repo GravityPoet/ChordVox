@@ -29,9 +29,11 @@
   <a href="https://t.me/chordvox6">Telegram Community</a>
 </p>
 
-<img src="assets/chordvox-from-silence.webp" alt="ChordVox 30-second product film: a silver laptop reveal, the real ChordVox app, local voice input and searchable transcription history" width="100%" />
+<a href="./assets/chordvox-from-silence.mp4"><img src="assets/chordvox-from-silence.webp" alt="Open the full ChordVox film: choose a recording style, find a local dictation and star it" width="100%" /></a>
 
 </div>
+
+<p align="center"><a href="./assets/chordvox-from-silence.mp4"><strong>Watch ChordVox in action</strong></a> · 30 seconds · 4K at 60 fps · <a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4">Download MP4 (25.4 MiB)</a></p>
 
 ---
 

@@ -29,9 +29,11 @@
   <a href="#加入用户交流群">QQ 交流群 / Telegram</a>
 </p>
 
-<img src="assets/chordvox-from-silence.webp" alt="ChordVox 30 秒产品宣传片：银色笔记本揭示、真实应用界面、本地语音输入与可搜索转写历史" width="100%" />
+<a href="./assets/chordvox-from-silence.mp4"><img src="assets/chordvox-from-silence.webp" alt="打开 ChordVox 完整宣传片：切换录音动效，搜索并收藏本地转写记录" width="100%" /></a>
 
 </div>
+
+<p align="center"><a href="./assets/chordvox-from-silence.mp4"><strong>观看 ChordVox 完整演示</strong></a> · 30 秒 · 4K 60 帧 · <a href="https://github.com/GravityPoet/ChordVox/raw/refs/heads/main/assets/chordvox-from-silence.mp4">下载 MP4（25.4 MiB）</a></p>
 
 ---
 
