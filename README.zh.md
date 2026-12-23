@@ -178,7 +178,7 @@ npm run dev
 - **按模式隔离的隐私边界：** 本地模式下音频完全在本机处理、零上传；云端语音识别与云端 AI 仅在你主动配置后启用。本地转写历史采用静态加密存储（在支持的系统上限制为 `0600` 权限）；诊断遥测默认可选且过滤原始输入内容。详见 [隐私政策](https://chordvox.com/privacy?utm_source=github&utm_medium=readme_zh&utm_campaign=footer) 与 [`docs/legal/PRIVACY.md`](./docs/legal/PRIVACY.md)。
 - **版本说明与开源协议：**
   - 本地离线语音转文字永久免费、不限字数且无需注册；更多进阶工作流与版本说明见官网 [chordvox.com](https://chordvox.com/?lang=zh&utm_source=github&utm_medium=readme_zh&utm_campaign=footer)。
-  - 公开仓库 `GravityPoet/ChordVox` 社区版源码基于 **[AGPL-3.0](./LICENSE)** 开源。如需闭源集成（免除 AGPL-3.0 传染义务），请联系 gravitypoet&#64;icloud.com。
+  - 公开仓库 `GravityPoet/ChordVox` 社区版源码基于 **[AGPL-3.0](./LICENSE)** 开源。如需闭源集成（免除 AGPL-3.0 传染义务），请联系 Entropyhalo&#64;proton.me。
   - 第三方开源致谢：[`NOTICE`](./NOTICE) · [`OPEN_SOURCE_NOTICES.txt`](./resources/legal/OPEN_SOURCE_NOTICES.txt)。
 
 ## 社群与支持
@@ -186,7 +186,7 @@ npm run dev
 - **GitHub Discussions：** [提问交流、分享工作流与功能投票](https://github.com/GravityPoet/ChordVox/discussions)
 - **Telegram 频道：** [t.me/chordvox6](https://t.me/chordvox6) — 版本更新、使用技巧与反馈
 - **问题反馈与需求建议：** [GitHub Issues](https://github.com/GravityPoet/ChordVox/issues)
-- **联系邮箱：** gravitypoet&#64;icloud.com
+- **联系邮箱：** Entropyhalo&#64;proton.me
 
 <div align="center">
 

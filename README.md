@@ -168,7 +168,7 @@ For legacy technical notes and release history, see [`docs/README_LEGACY.md`](./
 - **Mode-Aware Privacy:** In local mode, speech-to-text runs entirely on your machine with zero audio uploads. Cloud transcription and cloud AI are strictly opt-in. Local transcription history is encrypted at rest (`0600` file permissions where supported), and diagnostics telemetry is opt-in and privacy-filtered. Read the full [Privacy Policy](https://chordvox.com/privacy?utm_source=github&utm_medium=readme&utm_campaign=footer) or [`docs/legal/PRIVACY.md`](./docs/legal/PRIVACY.md).
 - **Editions & Open-Source Licensing:**
   - Local offline speech-to-text is free forever with no word limits and no account required; additional advanced workflow editions and terms are documented on [chordvox.com](https://chordvox.com/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=footer).
-  - The public `GravityPoet/ChordVox` community source code is open source under **[AGPL-3.0](./LICENSE)**. For closed-source integration without AGPL-3.0 copyleft obligations, contact gravitypoet&#64;icloud.com.
+  - The public `GravityPoet/ChordVox` community source code is open source under **[AGPL-3.0](./LICENSE)**. For closed-source integration without AGPL-3.0 copyleft obligations, contact Entropyhalo&#64;proton.me.
   - Third-party attributions: [`NOTICE`](./NOTICE) · [`OPEN_SOURCE_NOTICES.txt`](./resources/legal/OPEN_SOURCE_NOTICES.txt).
 
 ## Community and Support
@@ -176,7 +176,7 @@ For legacy technical notes and release history, see [`docs/README_LEGACY.md`](./
 - **GitHub Discussions:** [Ask questions, share workflows & vote on ideas](https://github.com/GravityPoet/ChordVox/discussions)
 - **Telegram Channel:** [t.me/chordvox6](https://t.me/chordvox6) — release updates, tips, and feedback
 - **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/GravityPoet/ChordVox/issues)
-- **Contact:** gravitypoet&#64;icloud.com
+- **Contact:** Entropyhalo&#64;proton.me
 
 <div align="center">
 

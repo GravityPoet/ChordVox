@@ -42,9 +42,9 @@ export default function SupportDropdown({ className }: SupportDropdownProps) {
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           onClick={async () => {
-            const result = await window.electronAPI?.openExternal("mailto:gravitypoet\u0040icloud.com");
+            const result = await window.electronAPI?.openExternal("mailto:Entropyhalo\u0040proton.me");
             if (!result?.success) {
-              openExternal("https://mail.google.com/mail/?view=cm&to=gravitypoet%40icloud.com");
+              openExternal("https://mail.google.com/mail/?view=cm&to=Entropyhalo%40proton.me");
             }
           }}
         >
