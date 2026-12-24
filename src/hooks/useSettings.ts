@@ -134,14 +134,10 @@ function useSettingsInternal() {
     deserialize: String,
   });
 
-  const [senseVoiceModelPath, setSenseVoiceModelPath] = useLocalStorage(
-    "senseVoiceModelPath",
-    "",
-    {
-      serialize: String,
-      deserialize: String,
-    }
-  );
+  const [senseVoiceModelPath, setSenseVoiceModelPath] = useLocalStorage("senseVoiceModelPath", "", {
+    serialize: String,
+    deserialize: String,
+  });
 
   const [senseVoiceBinaryPath, setSenseVoiceBinaryPath] = useLocalStorage(
     "senseVoiceBinaryPath",
@@ -536,14 +532,7 @@ function useSettingsInternal() {
 
   const invalidateApiKeyCaches = useCallback(
     (
-      provider?:
-        | "openai"
-        | "openrouter"
-        | "anthropic"
-        | "gemini"
-        | "groq"
-        | "mistral"
-        | "custom"
+      provider?: "openai" | "openrouter" | "anthropic" | "gemini" | "groq" | "mistral" | "custom"
     ) => {
       if (provider) {
         getReasoningService().clearApiKeyCache(provider);
@@ -663,68 +652,69 @@ function useSettingsInternal() {
     [setDictationKeySecondaryLocal]
   );
 
-  const [secondaryHotkeyProfile, setSecondaryHotkeyProfileRaw] = useLocalStorage<
-    SecondaryHotkeyProfile | null
-  >("secondaryHotkeyProfile", null, {
-    serialize: JSON.stringify,
-    deserialize: (value) => {
-      if (!value) return null;
-      try {
-        const parsed = JSON.parse(value);
-        if (!parsed || typeof parsed !== "object") return null;
-        return {
-          useLocalWhisper: parsed.useLocalWhisper === true,
-          localTranscriptionProvider:
-            parsed.localTranscriptionProvider === "nvidia" ||
-            parsed.localTranscriptionProvider === "sensevoice"
-              ? parsed.localTranscriptionProvider
-              : "whisper",
-          whisperModel: typeof parsed.whisperModel === "string" ? parsed.whisperModel : "base",
-          parakeetModel: typeof parsed.parakeetModel === "string" ? parsed.parakeetModel : "",
-          senseVoiceModelPath:
-            typeof parsed.senseVoiceModelPath === "string" ? parsed.senseVoiceModelPath : "",
-          senseVoiceBinaryPath:
-            typeof parsed.senseVoiceBinaryPath === "string" ? parsed.senseVoiceBinaryPath : "",
-          allowOpenAIFallback: parsed.allowOpenAIFallback === true,
-          allowLocalFallback: parsed.allowLocalFallback === true,
-          fallbackWhisperModel:
-            typeof parsed.fallbackWhisperModel === "string" ? parsed.fallbackWhisperModel : "base",
-          preferredLanguage:
-            typeof parsed.preferredLanguage === "string" ? parsed.preferredLanguage : "auto",
-          cloudTranscriptionMode:
-            typeof parsed.cloudTranscriptionMode === "string"
-              ? parsed.cloudTranscriptionMode === "chordvox"
-                ? "byok"
-                : parsed.cloudTranscriptionMode
-              : "byok",
-          cloudTranscriptionProvider:
-            typeof parsed.cloudTranscriptionProvider === "string"
-              ? parsed.cloudTranscriptionProvider
-              : "openai",
-          cloudTranscriptionModel:
-            typeof parsed.cloudTranscriptionModel === "string"
-              ? parsed.cloudTranscriptionModel
-              : "gpt-4o-mini-transcribe",
-          cloudTranscriptionBaseUrl:
-            typeof parsed.cloudTranscriptionBaseUrl === "string"
-              ? parsed.cloudTranscriptionBaseUrl
-              : API_ENDPOINTS.TRANSCRIPTION_BASE,
-          useReasoningModel: parsed.useReasoningModel !== false,
-          reasoningModel: typeof parsed.reasoningModel === "string" ? parsed.reasoningModel : "",
-          reasoningProvider:
-            typeof parsed.reasoningProvider === "string" ? parsed.reasoningProvider : "openai",
-          cloudReasoningMode:
-            typeof parsed.cloudReasoningMode === "string"
-              ? parsed.cloudReasoningMode === "chordvox"
-                ? "byok"
-                : parsed.cloudReasoningMode
-              : "byok",
-        } satisfies SecondaryHotkeyProfile;
-      } catch {
-        return null;
-      }
-    },
-  });
+  const [secondaryHotkeyProfile, setSecondaryHotkeyProfileRaw] =
+    useLocalStorage<SecondaryHotkeyProfile | null>("secondaryHotkeyProfile", null, {
+      serialize: JSON.stringify,
+      deserialize: (value) => {
+        if (!value) return null;
+        try {
+          const parsed = JSON.parse(value);
+          if (!parsed || typeof parsed !== "object") return null;
+          return {
+            useLocalWhisper: parsed.useLocalWhisper === true,
+            localTranscriptionProvider:
+              parsed.localTranscriptionProvider === "nvidia" ||
+              parsed.localTranscriptionProvider === "sensevoice"
+                ? parsed.localTranscriptionProvider
+                : "whisper",
+            whisperModel: typeof parsed.whisperModel === "string" ? parsed.whisperModel : "base",
+            parakeetModel: typeof parsed.parakeetModel === "string" ? parsed.parakeetModel : "",
+            senseVoiceModelPath:
+              typeof parsed.senseVoiceModelPath === "string" ? parsed.senseVoiceModelPath : "",
+            senseVoiceBinaryPath:
+              typeof parsed.senseVoiceBinaryPath === "string" ? parsed.senseVoiceBinaryPath : "",
+            allowOpenAIFallback: parsed.allowOpenAIFallback === true,
+            allowLocalFallback: parsed.allowLocalFallback === true,
+            fallbackWhisperModel:
+              typeof parsed.fallbackWhisperModel === "string"
+                ? parsed.fallbackWhisperModel
+                : "base",
+            preferredLanguage:
+              typeof parsed.preferredLanguage === "string" ? parsed.preferredLanguage : "auto",
+            cloudTranscriptionMode:
+              typeof parsed.cloudTranscriptionMode === "string"
+                ? parsed.cloudTranscriptionMode === "chordvox"
+                  ? "byok"
+                  : parsed.cloudTranscriptionMode
+                : "byok",
+            cloudTranscriptionProvider:
+              typeof parsed.cloudTranscriptionProvider === "string"
+                ? parsed.cloudTranscriptionProvider
+                : "openai",
+            cloudTranscriptionModel:
+              typeof parsed.cloudTranscriptionModel === "string"
+                ? parsed.cloudTranscriptionModel
+                : "gpt-4o-mini-transcribe",
+            cloudTranscriptionBaseUrl:
+              typeof parsed.cloudTranscriptionBaseUrl === "string"
+                ? parsed.cloudTranscriptionBaseUrl
+                : API_ENDPOINTS.TRANSCRIPTION_BASE,
+            useReasoningModel: parsed.useReasoningModel !== false,
+            reasoningModel: typeof parsed.reasoningModel === "string" ? parsed.reasoningModel : "",
+            reasoningProvider:
+              typeof parsed.reasoningProvider === "string" ? parsed.reasoningProvider : "openai",
+            cloudReasoningMode:
+              typeof parsed.cloudReasoningMode === "string"
+                ? parsed.cloudReasoningMode === "chordvox"
+                  ? "byok"
+                  : parsed.cloudReasoningMode
+                : "byok",
+          } satisfies SecondaryHotkeyProfile;
+        } catch {
+          return null;
+        }
+      },
+    });
 
   const setSecondaryHotkeyProfile = useCallback(
     (profile: SecondaryHotkeyProfile | null) => {

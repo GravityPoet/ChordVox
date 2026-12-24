@@ -448,7 +448,9 @@ declare global {
       onSenseVoiceDownloadProgress: (
         callback: (event: any, data: SenseVoiceDownloadProgressData) => void
       ) => () => void;
-      checkSenseVoiceModelStatus: (modelPathOrModel: string) => Promise<SenseVoiceModelStatusResult>;
+      checkSenseVoiceModelStatus: (
+        modelPathOrModel: string
+      ) => Promise<SenseVoiceModelStatusResult>;
       listSenseVoiceModels: () => Promise<SenseVoiceModelsListResult>;
       deleteSenseVoiceModel: (modelName: string) => Promise<SenseVoiceModelDeleteResult>;
       deleteAllSenseVoiceModels: () => Promise<{

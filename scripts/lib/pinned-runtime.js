@@ -19,8 +19,12 @@ async function installRuntime(id, { force = false, binDir, download = downloadFi
   fs.mkdirSync(directory, { recursive: true });
   const file = id + (pin.entry.endsWith(".exe") ? ".exe" : "");
   const output = path.join(directory, file);
-  if (!force && fs.existsSync(output) && fs.lstatSync(output).isFile() &&
-      sha256(fs.readFileSync(output)) === pin.executableSha256) {
+  if (
+    !force &&
+    fs.existsSync(output) &&
+    fs.lstatSync(output).isFile() &&
+    sha256(fs.readFileSync(output)) === pin.executableSha256
+  ) {
     console.log(`[${id}] verified cache (${pin.tag})`);
     return;
   }

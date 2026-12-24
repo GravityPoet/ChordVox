@@ -175,9 +175,8 @@ export default function OnboardingFlow({ onComplete }: OnboardingFlowProps) {
 
         if (localTranscriptionProvider === "sensevoice") {
           const modelStatus = await window.electronAPI?.checkSenseVoiceModelStatus(modelToCheck);
-          const installStatus = await window.electronAPI?.checkSenseVoiceInstallation(
-            senseVoiceBinaryPath
-          );
+          const installStatus =
+            await window.electronAPI?.checkSenseVoiceInstallation(senseVoiceBinaryPath);
           setIsModelDownloaded(Boolean(modelStatus?.downloaded && installStatus?.working));
           return;
         }

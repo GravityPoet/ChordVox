@@ -37,7 +37,9 @@ export default function ControlPanel() {
   const history = useTranscriptions();
   const [isLoading, setIsLoading] = useState(true);
   const [showSettings, setShowSettings] = useState(true);
-  const [settingsSection, setSettingsSection] = useState<SettingsSectionType | undefined>("general");
+  const [settingsSection, setSettingsSection] = useState<SettingsSectionType | undefined>(
+    "general"
+  );
   const [aiCTADismissed, setAiCTADismissed] = useState(
     () => localStorage.getItem("aiCTADismissed") === "true"
   );

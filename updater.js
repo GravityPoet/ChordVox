@@ -643,7 +643,11 @@ open "$APP_BUNDLE_PATH" >/dev/null 2>&1 || true
         console.log("🔄 Checking for updates on startup...");
         this.checkForUpdates()
           .then((result) => {
-            if (result?.updateAvailable && !result.manualOnly && autoUpdater.autoDownload === false) {
+            if (
+              result?.updateAvailable &&
+              !result.manualOnly &&
+              autoUpdater.autoDownload === false
+            ) {
               return this.downloadUpdate().catch((downloadError) => {
                 console.error("Startup auto-download failed:", downloadError);
                 return null;

@@ -782,13 +782,6 @@ async function startApp() {
   }
 }
 
-// Listen for usage limit reached from dictation overlay, forward to control panel
-ipcMain.on("limit-reached", (_event, data) => {
-  if (isLiveWindow(windowManager?.controlPanelWindow)) {
-    windowManager.controlPanelWindow.webContents.send("limit-reached", data);
-  }
-});
-
 // App event handlers
 if (gotSingleInstanceLock) {
   app.on("second-instance", async (_event, commandLine) => {
@@ -914,14 +907,14 @@ if (gotSingleInstanceLock) {
     }
     // Stop whisper server if running
     if (whisperManager) {
-      whisperManager.stopServer().catch(() => { });
+      whisperManager.stopServer().catch(() => {});
     }
     // Stop parakeet WS server if running
     if (parakeetManager) {
-      parakeetManager.stopServer().catch(() => { });
+      parakeetManager.stopServer().catch(() => {});
     }
     // Stop llama-server if running
     const modelManager = require("./src/helpers/modelManagerBridge").default;
-    modelManager.stopServer().catch(() => { });
+    modelManager.stopServer().catch(() => {});
   });
 }

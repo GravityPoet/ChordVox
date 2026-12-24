@@ -2,12 +2,7 @@ import { getModelProvider, getCloudModel } from "../models/ModelRegistry";
 import { BaseReasoningService, ReasoningConfig } from "./BaseReasoningService";
 import { SecureCache } from "../utils/SecureCache";
 import { withRetry, createApiRetryStrategy } from "../utils/retry";
-import {
-  API_ENDPOINTS,
-  TOKEN_LIMITS,
-  buildApiUrl,
-  normalizeBaseUrl,
-} from "../config/constants";
+import { API_ENDPOINTS, TOKEN_LIMITS, buildApiUrl, normalizeBaseUrl } from "../config/constants";
 import logger from "../utils/logger";
 import { isSecureEndpoint } from "../utils/urlUtils";
 import { signRequest } from "../utils/awsSigV4";
@@ -39,7 +34,9 @@ class ReasoningService extends BaseReasoningService {
       if (typeof value === "string" && value.trim()) {
         return normalizeBaseUrl(value.trim()) || null;
       }
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
     return null;
   }
 
@@ -214,7 +211,7 @@ class ReasoningService extends BaseReasoningService {
         ReasoningService.OPENAI_ENDPOINT_PREF_STORAGE_KEY,
         JSON.stringify(data)
       );
-    } catch { }
+    } catch {}
   }
 
   private async getApiKey(
@@ -1127,26 +1124,27 @@ class ReasoningService extends BaseReasoningService {
       const systemPrompt = this.getSystemPrompt(agentName, text);
       const userPrompt = text;
 
-      const bedrockBase = this.getProviderEndpointOverride("bedrock") ||
+      const bedrockBase =
+        this.getProviderEndpointOverride("bedrock") ||
         `https://bedrock-runtime.${region}.amazonaws.com`;
       const endpoint = `${bedrockBase}/model/${model}/converse`;
 
       const requestBody = JSON.stringify({
         system: [{ text: systemPrompt }],
-        messages: [
-          { role: "user", content: [{ text: userPrompt }] },
-        ],
+        messages: [{ role: "user", content: [{ text: userPrompt }] }],
         inferenceConfig: {
           temperature: config.temperature ?? 0.3,
-          maxTokens: config.maxTokens || Math.max(
-            4096,
-            this.calculateMaxTokens(
-              text.length,
-              TOKEN_LIMITS.MIN_TOKENS,
-              TOKEN_LIMITS.MAX_TOKENS,
-              TOKEN_LIMITS.TOKEN_MULTIPLIER
-            )
-          ),
+          maxTokens:
+            config.maxTokens ||
+            Math.max(
+              4096,
+              this.calculateMaxTokens(
+                text.length,
+                TOKEN_LIMITS.MIN_TOKENS,
+                TOKEN_LIMITS.MAX_TOKENS,
+                TOKEN_LIMITS.TOKEN_MULTIPLIER
+              )
+            ),
         },
       });
 
@@ -1183,8 +1181,16 @@ class ReasoningService extends BaseReasoningService {
           if (!res.ok) {
             const errorText = await res.text();
             let errorData: any = { error: res.statusText };
-            try { errorData = JSON.parse(errorText); } catch { errorData = { error: errorText || res.statusText }; }
-            const errorMessage = errorData.message || errorData.error?.message || errorData.error || `Bedrock API error: ${res.status}`;
+            try {
+              errorData = JSON.parse(errorText);
+            } catch {
+              errorData = { error: errorText || res.statusText };
+            }
+            const errorMessage =
+              errorData.message ||
+              errorData.error?.message ||
+              errorData.error ||
+              `Bedrock API error: ${res.status}`;
             throw new Error(errorMessage);
           }
 
@@ -1270,7 +1276,9 @@ class ReasoningService extends BaseReasoningService {
         let key = "";
         try {
           key = (await ipcGetter?.()) || "";
-        } catch { /* ignore IPC errors */ }
+        } catch {
+          /* ignore IPC errors */
+        }
         if (!key && typeof window !== "undefined" && window.localStorage) {
           key = window.localStorage.getItem(localStorageKey) || "";
         }
@@ -1278,13 +1286,24 @@ class ReasoningService extends BaseReasoningService {
       };
 
       const openaiKey = await getKeyWithFallback(window.electronAPI?.getOpenAIKey, "openaiApiKey");
-      const openrouterKey = await getKeyWithFallback(window.electronAPI?.getOpenRouterKey, "openrouterApiKey");
-      const anthropicKey = await getKeyWithFallback(window.electronAPI?.getAnthropicKey, "anthropicApiKey");
+      const openrouterKey = await getKeyWithFallback(
+        window.electronAPI?.getOpenRouterKey,
+        "openrouterApiKey"
+      );
+      const anthropicKey = await getKeyWithFallback(
+        window.electronAPI?.getAnthropicKey,
+        "anthropicApiKey"
+      );
       const geminiKey = await getKeyWithFallback(window.electronAPI?.getGeminiKey, "geminiApiKey");
       const groqKey = await getKeyWithFallback(window.electronAPI?.getGroqKey, "groqApiKey");
-      const customReasoningKey = await getKeyWithFallback(window.electronAPI?.getCustomReasoningKey, "customReasoningApiKey");
+      const customReasoningKey = await getKeyWithFallback(
+        window.electronAPI?.getCustomReasoningKey,
+        "customReasoningApiKey"
+      );
       const bedrockAccessKey = (window.localStorage?.getItem("bedrockAccessKeyId") || "").trim();
-      const bedrockSecretKey = (window.localStorage?.getItem("bedrockSecretAccessKey") || "").trim();
+      const bedrockSecretKey = (
+        window.localStorage?.getItem("bedrockSecretAccessKey") || ""
+      ).trim();
       const localAvailable = await window.electronAPI?.checkLocalReasoningAvailable?.();
       const configuredProvider = String(
         provider || window.localStorage?.getItem("reasoningProvider") || "auto"
@@ -1326,7 +1345,15 @@ class ReasoningService extends BaseReasoningService {
           return !!customEndpoint;
         case "auto":
         default:
-          return !!(openaiKey || openrouterKey || anthropicKey || geminiKey || groqKey || localAvailable || customEndpoint);
+          return !!(
+            openaiKey ||
+            openrouterKey ||
+            anthropicKey ||
+            geminiKey ||
+            groqKey ||
+            localAvailable ||
+            customEndpoint
+          );
       }
     } catch (error) {
       logger.logReasoning("API_KEY_CHECK_ERROR", {

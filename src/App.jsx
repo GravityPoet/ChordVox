@@ -7,7 +7,6 @@ import { LoadingDots } from "./components/ui/LoadingDots";
 import { useHotkey } from "./hooks/useHotkey";
 import { useWindowDrag } from "./hooks/useWindowDrag";
 import { useAudioRecording } from "./hooks/useAudioRecording";
-import { useAuth } from "./hooks/useAuth";
 
 // Sound Wave Icon Component (for idle/hover states)
 const SoundWaveIcon = ({ size = 16 }) => {
@@ -78,7 +77,6 @@ export default function App() {
   const { t } = useTranslation();
   const { hotkey } = useHotkey();
   const { isDragging, handleMouseDown, handleMouseUp } = useWindowDrag();
-  const { isSignedIn } = useAuth();
 
   const [dragStartPos, setDragStartPos] = useState(null);
   const [hasDragged, setHasDragged] = useState(false);
@@ -159,20 +157,10 @@ export default function App() {
     toggleListening,
     cancelRecording,
     cancelProcessing,
-    warmupStreaming,
   } = useAudioRecording(toast, {
     onToggle: handleDictationToggle,
   });
   const isPastePending = micFeedbackState === "pasting";
-
-  // Trigger streaming warmup when user signs in (covers first-time account creation).
-  // Pass isSignedIn directly to bypass the localStorage race condition where
-  // useAuth's useEffect may not have written localStorage yet.
-  useEffect(() => {
-    if (isSignedIn) {
-      warmupStreaming({ isSignedIn: true });
-    }
-  }, [isSignedIn, warmupStreaming]);
 
   // Listen for auto-hide setting changes relayed from the main process
   useEffect(() => {
@@ -198,7 +186,14 @@ export default function App() {
       skipNextIdleAutoHideRef.current = true;
       window.electronAPI?.hideWindow?.();
     }
-  }, [isSuccessFeedback, floatingIconAutoHide, isRecording, isProcessing, isPastePending, toastCount]);
+  }, [
+    isSuccessFeedback,
+    floatingIconAutoHide,
+    isRecording,
+    isProcessing,
+    isPastePending,
+    toastCount,
+  ]);
 
   // Auto-hide the floating icon when idle (setting enabled or dictation cycle completed)
   useEffect(() => {
@@ -228,7 +223,14 @@ export default function App() {
 
     prevAutoHideRef.current = floatingIconAutoHide;
     return () => clearTimeout(hideTimeout);
-  }, [isRecording, isProcessing, isPastePending, isSuccessFeedback, floatingIconAutoHide, toastCount]);
+  }, [
+    isRecording,
+    isProcessing,
+    isPastePending,
+    isSuccessFeedback,
+    floatingIconAutoHide,
+    toastCount,
+  ]);
 
   const handleClose = () => {
     window.electronAPI.hideWindow();

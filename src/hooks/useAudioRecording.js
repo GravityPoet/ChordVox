@@ -10,10 +10,8 @@ export const useAudioRecording = (toast, options = {}) => {
   const { t } = useTranslation();
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [isStreaming, setIsStreaming] = useState(false);
   const [micFeedbackState, setMicFeedbackState] = useState("idle"); // idle | pasting | success
   const [transcript, setTranscript] = useState("");
-  const [partialTranscript, setPartialTranscript] = useState("");
   const audioManagerRef = useRef(null);
   const startLockRef = useRef(false);
   const stopLockRef = useRef(false);
@@ -42,30 +40,31 @@ export const useAudioRecording = (toast, options = {}) => {
     }, SUCCESS_FEEDBACK_DURATION_MS);
   }, []);
 
-  const performStartRecording = useCallback(async (profileId = "primary") => {
-    if (startLockRef.current) return false;
-    startLockRef.current = true;
-    try {
-      if (!audioManagerRef.current) return false;
-      clearSuccessFeedback();
-      audioManagerRef.current.setActiveHotkeyProfile?.(profileId);
+  const performStartRecording = useCallback(
+    async (profileId = "primary") => {
+      if (startLockRef.current) return false;
+      startLockRef.current = true;
+      try {
+        if (!audioManagerRef.current) return false;
+        clearSuccessFeedback();
+        audioManagerRef.current.setActiveHotkeyProfile?.(profileId);
 
-      const currentState = audioManagerRef.current.getState();
-      if (currentState.isRecording || currentState.isProcessing) return false;
+        const currentState = audioManagerRef.current.getState();
+        if (currentState.isRecording || currentState.isProcessing) return false;
 
-      const didStart = audioManagerRef.current.shouldUseStreaming()
-        ? await audioManagerRef.current.startStreamingRecording()
-        : await audioManagerRef.current.startRecording();
+        const didStart = await audioManagerRef.current.startRecording();
 
-      if (didStart) {
-        void playStartCue();
+        if (didStart) {
+          void playStartCue();
+        }
+
+        return didStart;
+      } finally {
+        startLockRef.current = false;
       }
-
-      return didStart;
-    } finally {
-      startLockRef.current = false;
-    }
-  }, [clearSuccessFeedback]);
+    },
+    [clearSuccessFeedback]
+  );
 
   const performStopRecording = useCallback(async () => {
     if (stopLockRef.current) return false;
@@ -74,12 +73,7 @@ export const useAudioRecording = (toast, options = {}) => {
       if (!audioManagerRef.current) return false;
 
       const currentState = audioManagerRef.current.getState();
-      if (!currentState.isRecording && !currentState.isStreamingStartInProgress) return false;
-
-      if (currentState.isStreaming || currentState.isStreamingStartInProgress) {
-        void playStopCue();
-        return await audioManagerRef.current.stopStreamingRecording();
-      }
+      if (!currentState.isRecording) return false;
 
       const didStop = audioManagerRef.current.stopRecording();
 
@@ -97,15 +91,11 @@ export const useAudioRecording = (toast, options = {}) => {
     audioManagerRef.current = new AudioManager();
 
     audioManagerRef.current.setCallbacks({
-      onStateChange: ({ isRecording, isProcessing, isStreaming }) => {
+      onStateChange: ({ isRecording, isProcessing }) => {
         setIsRecording(isRecording);
         setIsProcessing(isProcessing);
-        setIsStreaming(isStreaming ?? false);
         if (isRecording || isProcessing) {
           clearSuccessFeedback();
-        }
-        if (!isStreaming) {
-          setPartialTranscript("");
         }
       },
       onError: (error) => {
@@ -137,9 +127,6 @@ export const useAudioRecording = (toast, options = {}) => {
           variant: "destructive",
           duration: error.code === "AUTH_EXPIRED" ? 8000 : undefined,
         });
-      },
-      onPartialTranscript: (text) => {
-        setPartialTranscript(text);
       },
       onTranscriptionComplete: async (result) => {
         if (result.success) {
@@ -183,25 +170,9 @@ export const useAudioRecording = (toast, options = {}) => {
               variant: "default",
             });
           }
-
-          // Cloud usage: limit reached after this transcription
-          if (result.source === "chordvox" && result.limitReached) {
-            // Notify control panel to show UpgradePrompt dialog
-            window.electronAPI?.notifyLimitReached?.({
-              wordsUsed: result.wordsUsed,
-              limit:
-                result.wordsRemaining !== undefined
-                  ? result.wordsUsed + result.wordsRemaining
-                  : 2000,
-            });
-          }
-
-          audioManagerRef.current.warmupStreamingConnection();
         }
       },
     });
-
-    audioManagerRef.current.warmupStreamingConnection();
 
     const handleToggle = async (payload) => {
       if (!audioManagerRef.current) return;
@@ -283,10 +254,6 @@ export const useAudioRecording = (toast, options = {}) => {
   const cancelRecording = async () => {
     clearSuccessFeedback();
     if (audioManagerRef.current) {
-      const state = audioManagerRef.current.getState();
-      if (state.isStreaming) {
-        return await audioManagerRef.current.stopStreamingRecording();
-      }
       return audioManagerRef.current.cancelRecording();
     }
     return false;
@@ -308,23 +275,16 @@ export const useAudioRecording = (toast, options = {}) => {
     }
   };
 
-  const warmupStreaming = useCallback((opts) => {
-    audioManagerRef.current?.warmupStreamingConnection(opts);
-  }, []);
-
   return {
     isRecording,
     isProcessing,
-    isStreaming,
     micFeedbackState,
     isSuccessFeedback: micFeedbackState === "success",
     transcript,
-    partialTranscript,
     startRecording,
     stopRecording,
     cancelRecording,
     cancelProcessing,
     toggleListening,
-    warmupStreaming,
   };
 };

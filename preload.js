@@ -7,7 +7,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 const registerListener = (channel, handlerFactory) => {
   return (callback) => {
     if (typeof callback !== "function") {
-      return () => { };
+      return () => {};
     }
 
     const listener =
@@ -112,7 +112,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
     ipcRenderer.invoke("transcribe-local-sensevoice", audioBlob, options),
   checkSenseVoiceInstallation: (binaryPath) =>
     ipcRenderer.invoke("check-sensevoice-installation", binaryPath),
-  downloadSenseVoiceModel: (modelName) => ipcRenderer.invoke("download-sensevoice-model", modelName),
+  downloadSenseVoiceModel: (modelName) =>
+    ipcRenderer.invoke("download-sensevoice-model", modelName),
   onSenseVoiceDownloadProgress: registerListener("sensevoice-download-progress"),
   checkSenseVoiceModelStatus: (modelPath) =>
     ipcRenderer.invoke("check-sensevoice-model-status", modelPath),
@@ -303,10 +304,22 @@ contextBridge.exposeInMainWorld("electronAPI", {
   deepgramStreamingFinalize: () => ipcRenderer.send("deepgram-streaming-finalize"),
   deepgramStreamingStop: () => ipcRenderer.invoke("deepgram-streaming-stop"),
   deepgramStreamingStatus: () => ipcRenderer.invoke("deepgram-streaming-status"),
-  onDeepgramPartialTranscript: registerListener("deepgram-partial-transcript", (callback) => (_event, text) => callback(text)),
-  onDeepgramFinalTranscript: registerListener("deepgram-final-transcript", (callback) => (_event, text) => callback(text)),
-  onDeepgramError: registerListener("deepgram-error", (callback) => (_event, error) => callback(error)),
-  onDeepgramSessionEnd: registerListener("deepgram-session-end", (callback) => (_event, data) => callback(data)),
+  onDeepgramPartialTranscript: registerListener(
+    "deepgram-partial-transcript",
+    (callback) => (_event, text) => callback(text)
+  ),
+  onDeepgramFinalTranscript: registerListener(
+    "deepgram-final-transcript",
+    (callback) => (_event, text) => callback(text)
+  ),
+  onDeepgramError: registerListener(
+    "deepgram-error",
+    (callback) => (_event, error) => callback(error)
+  ),
+  onDeepgramSessionEnd: registerListener(
+    "deepgram-session-end",
+    (callback) => (_event, data) => callback(data)
+  ),
 
   // Usage limit events (for showing UpgradePrompt in ControlPanel)
   notifyLimitReached: (data) => ipcRenderer.send("limit-reached", data),

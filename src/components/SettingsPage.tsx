@@ -273,64 +273,66 @@ function TranscriptionSection({
 
       {/* Mode selector */}
       <SettingsPanel>
-
-          <SettingsPanelRow>
-            <button
-              onClick={() => {
-                if (!isCustomMode) {
-                  setCloudTranscriptionMode("byok");
-                  setUseLocalWhisper(false);
-                  updateTranscriptionSettings({ useLocalWhisper: false });
-                  toast({
-                    title: t("settingsPage.transcription.toasts.switchedCustom.title"),
-                    description: t("settingsPage.transcription.toasts.switchedCustom.description"),
-                    variant: "success",
-                    duration: 3000,
-                  });
-                }
-              }}
-              className="w-full flex items-center gap-3 text-left cursor-pointer group"
+        <SettingsPanelRow>
+          <button
+            onClick={() => {
+              if (!isCustomMode) {
+                setCloudTranscriptionMode("byok");
+                setUseLocalWhisper(false);
+                updateTranscriptionSettings({ useLocalWhisper: false });
+                toast({
+                  title: t("settingsPage.transcription.toasts.switchedCustom.title"),
+                  description: t("settingsPage.transcription.toasts.switchedCustom.description"),
+                  variant: "success",
+                  duration: 3000,
+                });
+              }
+            }}
+            className="w-full flex items-center gap-3 text-left cursor-pointer group"
+          >
+            <div
+              className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                isCustomMode
+                  ? "bg-accent/10 dark:bg-accent/15"
+                  : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
+              }`}
             >
-              <div
-                className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${isCustomMode
-                    ? "bg-accent/10 dark:bg-accent/15"
-                    : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
-                  }`}
-              >
-                <Key
-                  className={`w-4 h-4 transition-colors ${isCustomMode ? "text-accent" : "text-muted-foreground"
-                    }`}
-                />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-[12px] font-medium text-foreground">
-                    {t("settingsPage.transcription.customSetup")}
-                  </span>
-                  {isCustomMode && (
-                    <span className="text-[10px] font-medium text-accent bg-accent/10 dark:bg-accent/15 px-1.5 py-px rounded-sm">
-                      {t("common.active")}
-                    </span>
-                  )}
-                </div>
-                <p className="text-[11px] text-muted-foreground/80 mt-0.5">
-                  {t("settingsPage.transcription.customSetupDescription")}
-                </p>
-              </div>
-              <div
-                className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${isCustomMode
-                    ? "border-accent bg-accent"
-                    : "border-border-hover dark:border-border-subtle"
-                  }`}
-              >
+              <Key
+                className={`w-4 h-4 transition-colors ${
+                  isCustomMode ? "text-accent" : "text-muted-foreground"
+                }`}
+              />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-[12px] font-medium text-foreground">
+                  {t("settingsPage.transcription.customSetup")}
+                </span>
                 {isCustomMode && (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 rounded-full bg-accent-foreground" />
-                  </div>
+                  <span className="text-[10px] font-medium text-accent bg-accent/10 dark:bg-accent/15 px-1.5 py-px rounded-sm">
+                    {t("common.active")}
+                  </span>
                 )}
               </div>
-            </button>
-          </SettingsPanelRow>
+              <p className="text-[11px] text-muted-foreground/80 mt-0.5">
+                {t("settingsPage.transcription.customSetupDescription")}
+              </p>
+            </div>
+            <div
+              className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${
+                isCustomMode
+                  ? "border-accent bg-accent"
+                  : "border-border-hover dark:border-border-subtle"
+              }`}
+            >
+              {isCustomMode && (
+                <div className="w-full h-full flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent-foreground" />
+                </div>
+              )}
+            </div>
+          </button>
+        </SettingsPanelRow>
       </SettingsPanel>
 
       {/* Custom Setup model picker — shown when Custom Setup is active or not signed in */}
@@ -474,61 +476,64 @@ function AiModelsSection({
         <>
           {/* Mode selector */}
           <SettingsPanel>
-              <SettingsPanelRow>
-                <button
-                  onClick={() => {
-                    if (!isCustomMode) {
-                      setCloudReasoningMode("byok");
-                      toast({
-                        title: t("settingsPage.aiModels.toasts.switchedCustom.title"),
-                        description: t("settingsPage.aiModels.toasts.switchedCustom.description"),
-                        variant: "success",
-                        duration: 3000,
-                      });
-                    }
-                  }}
-                  className="w-full flex items-center gap-3 text-left cursor-pointer group"
+            <SettingsPanelRow>
+              <button
+                onClick={() => {
+                  if (!isCustomMode) {
+                    setCloudReasoningMode("byok");
+                    toast({
+                      title: t("settingsPage.aiModels.toasts.switchedCustom.title"),
+                      description: t("settingsPage.aiModels.toasts.switchedCustom.description"),
+                      variant: "success",
+                      duration: 3000,
+                    });
+                  }
+                }}
+                className="w-full flex items-center gap-3 text-left cursor-pointer group"
+              >
+                <div
+                  className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                    isCustomMode
+                      ? "bg-accent/10 dark:bg-accent/15"
+                      : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
+                  }`}
                 >
-                  <div
-                    className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${isCustomMode
-                        ? "bg-accent/10 dark:bg-accent/15"
-                        : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
-                      }`}
-                  >
-                    <Key
-                      className={`w-4 h-4 transition-colors ${isCustomMode ? "text-accent" : "text-muted-foreground"
-                        }`}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[12px] font-medium text-foreground">
-                        {t("settingsPage.aiModels.customSetup")}
-                      </span>
-                      {isCustomMode && (
-                        <span className="text-[10px] font-medium text-accent bg-accent/10 dark:bg-accent/15 px-1.5 py-px rounded-sm">
-                          {t("common.active")}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[11px] text-muted-foreground/80 mt-0.5">
-                      {t("settingsPage.aiModels.customSetupDescription")}
-                    </p>
-                  </div>
-                  <div
-                    className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${isCustomMode
-                        ? "border-accent bg-accent"
-                        : "border-border-hover dark:border-border-subtle"
-                      }`}
-                  >
+                  <Key
+                    className={`w-4 h-4 transition-colors ${
+                      isCustomMode ? "text-accent" : "text-muted-foreground"
+                    }`}
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[12px] font-medium text-foreground">
+                      {t("settingsPage.aiModels.customSetup")}
+                    </span>
                     {isCustomMode && (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-accent-foreground" />
-                      </div>
+                      <span className="text-[10px] font-medium text-accent bg-accent/10 dark:bg-accent/15 px-1.5 py-px rounded-sm">
+                        {t("common.active")}
+                      </span>
                     )}
                   </div>
-                </button>
-              </SettingsPanelRow>
+                  <p className="text-[11px] text-muted-foreground/80 mt-0.5">
+                    {t("settingsPage.aiModels.customSetupDescription")}
+                  </p>
+                </div>
+                <div
+                  className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${
+                    isCustomMode
+                      ? "border-accent bg-accent"
+                      : "border-border-hover dark:border-border-subtle"
+                  }`}
+                >
+                  {isCustomMode && (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <div className="w-1.5 h-1.5 rounded-full bg-accent-foreground" />
+                    </div>
+                  )}
+                </div>
+              </button>
+            </SettingsPanelRow>
           </SettingsPanel>
 
           {/* Custom Setup model picker — shown when Custom Setup is active or not signed in */}
@@ -772,10 +777,9 @@ export default function SettingsPage({
         title: result.success
           ? t("settingsPage.account.desktopLicense.toasts.validatedTitle")
           : t("settingsPage.account.desktopLicense.toasts.validateFailedTitle"),
-        description:
-          result.success
-            ? t("settingsPage.account.desktopLicense.toasts.validatedDescription")
-            : getLocalizedLicenseErrorDescription(result.error, t) ||
+        description: result.success
+          ? t("settingsPage.account.desktopLicense.toasts.validatedDescription")
+          : getLocalizedLicenseErrorDescription(result.error, t) ||
             t("settingsPage.account.desktopLicense.toasts.invalidDescription"),
         variant: result.success ? "success" : "destructive",
       });
@@ -852,9 +856,7 @@ export default function SettingsPage({
         return t("settingsPage.general.hotkey.secondary.globeNotSupported");
       }
 
-      if (
-        /^Right(Control|Ctrl|Alt|Option|Shift|Super|Win|Meta|Command|Cmd)$/i.test(normalized)
-      ) {
+      if (/^Right(Control|Ctrl|Alt|Option|Shift|Super|Win|Meta|Command|Cmd)$/i.test(normalized)) {
         return t("settingsPage.general.hotkey.secondary.rightModifierNotSupported");
       }
 
@@ -934,13 +936,7 @@ export default function SettingsPage({
         setIsSecondaryHotkeyRegistering(false);
       }
     },
-    [
-      setDictationKeySecondary,
-      showAlertDialog,
-      t,
-      toast,
-      validateSecondaryHotkeyForInput,
-    ]
+    [setDictationKeySecondary, showAlertDialog, t, toast, validateSecondaryHotkeyForInput]
   );
 
   const saveCurrentAsSecondaryProfile = useCallback(() => {
@@ -1179,14 +1175,10 @@ export default function SettingsPage({
       }
     }
 
-    const dictionary =
-      (await window.electronAPI?.getDictionary?.().catch(() => [])) ||
-      [];
+    const dictionary = (await window.electronAPI?.getDictionary?.().catch(() => [])) || [];
     const dictationKey = await window.electronAPI?.getDictationKey?.().catch(() => null);
     const activationMode = await window.electronAPI?.getActivationMode?.().catch(() => null);
-    const licenseApiBaseUrl = await window.electronAPI
-      ?.getLicenseApiBaseUrl?.()
-      .catch(() => null);
+    const licenseApiBaseUrl = await window.electronAPI?.getLicenseApiBaseUrl?.().catch(() => null);
 
     return {
       schemaVersion: 1,
@@ -1228,105 +1220,102 @@ export default function SettingsPage({
     }
   }, [collectSettingsSnapshot, showAlertDialog, t]);
 
-  const applyImportedSettings = useCallback(
-    async (data: any) => {
-      if (!data || typeof data !== "object") {
-        throw new Error("Invalid settings payload");
+  const applyImportedSettings = useCallback(async (data: any) => {
+    if (!data || typeof data !== "object") {
+      throw new Error("Invalid settings payload");
+    }
+
+    const localStorageData =
+      data.localStorage && typeof data.localStorage === "object" ? data.localStorage : data;
+
+    if (!localStorageData || typeof localStorageData !== "object") {
+      throw new Error("Invalid localStorage data");
+    }
+
+    localStorage.clear();
+    Object.entries(localStorageData).forEach(([key, value]) => {
+      localStorage.setItem(key, String(value ?? ""));
+    });
+
+    const parsedDictionary = (() => {
+      if (Array.isArray(data.dictionary)) return data.dictionary;
+      const raw = localStorageData.customDictionary;
+      if (Array.isArray(raw)) return raw;
+      if (typeof raw === "string") {
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : null;
+        } catch {
+          return null;
+        }
+      }
+      return null;
+    })();
+
+    if (parsedDictionary && window.electronAPI?.setDictionary) {
+      await window.electronAPI.setDictionary(
+        parsedDictionary
+          .filter((word: any) => typeof word === "string")
+          .map((word: string) => word.trim())
+          .filter(Boolean)
+      );
+    }
+
+    const dictationKey = data?.runtime?.dictationKey || localStorageData.dictationKey;
+    if (typeof dictationKey === "string" && window.electronAPI?.saveDictationKey) {
+      await window.electronAPI.saveDictationKey(dictationKey);
+    }
+
+    const activationMode = data?.runtime?.activationMode || localStorageData.activationMode;
+    if (
+      (activationMode === "tap" || activationMode === "push") &&
+      window.electronAPI?.saveActivationMode
+    ) {
+      await window.electronAPI.saveActivationMode(activationMode);
+    }
+
+    const licenseApiBaseUrl =
+      data?.runtime?.licenseApiBaseUrl || localStorageData.licenseApiBaseUrl;
+    if (typeof licenseApiBaseUrl === "string" && window.electronAPI?.saveLicenseApiBaseUrl) {
+      await window.electronAPI.saveLicenseApiBaseUrl(licenseApiBaseUrl);
+    }
+
+    if (window.electronAPI?.saveAllKeysToEnv) {
+      await window.electronAPI.saveAllKeysToEnv();
+    }
+
+    if (window.electronAPI?.syncStartupPreferences) {
+      const localProviderRaw = String(localStorageData.localTranscriptionProvider || "whisper");
+      const localProvider: LocalTranscriptionProvider =
+        localProviderRaw === "nvidia" || localProviderRaw === "sensevoice"
+          ? localProviderRaw
+          : "whisper";
+      const useLocalWhisperValue = String(localStorageData.useLocalWhisper || "false") === "true";
+      const reasoningProviderValue = String(localStorageData.reasoningProvider || "openai");
+
+      let model = String(localStorageData.whisperModel || "base");
+      if (localProvider === "nvidia") {
+        model = String(localStorageData.parakeetModel || "");
+      } else if (localProvider === "sensevoice") {
+        model = String(localStorageData.senseVoiceModelPath || "");
       }
 
-      const localStorageData =
-        data.localStorage && typeof data.localStorage === "object" ? data.localStorage : data;
-
-      if (!localStorageData || typeof localStorageData !== "object") {
-        throw new Error("Invalid localStorage data");
-      }
-
-      localStorage.clear();
-      Object.entries(localStorageData).forEach(([key, value]) => {
-        localStorage.setItem(key, String(value ?? ""));
+      await window.electronAPI.syncStartupPreferences({
+        useLocalWhisper: useLocalWhisperValue,
+        localTranscriptionProvider: localProvider,
+        model: model || undefined,
+        senseVoiceBinaryPath:
+          localProvider === "sensevoice" && localStorageData.senseVoiceBinaryPath
+            ? String(localStorageData.senseVoiceBinaryPath)
+            : undefined,
+        reasoningProvider: reasoningProviderValue,
+        reasoningModel:
+          reasoningProviderValue === "local" && localStorageData.reasoningModel
+            ? String(localStorageData.reasoningModel)
+            : undefined,
       });
-
-      const parsedDictionary = (() => {
-        if (Array.isArray(data.dictionary)) return data.dictionary;
-        const raw = localStorageData.customDictionary;
-        if (Array.isArray(raw)) return raw;
-        if (typeof raw === "string") {
-          try {
-            const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : null;
-          } catch {
-            return null;
-          }
-        }
-        return null;
-      })();
-
-      if (parsedDictionary && window.electronAPI?.setDictionary) {
-        await window.electronAPI.setDictionary(
-          parsedDictionary
-            .filter((word: any) => typeof word === "string")
-            .map((word: string) => word.trim())
-            .filter(Boolean)
-        );
-      }
-
-      const dictationKey = data?.runtime?.dictationKey || localStorageData.dictationKey;
-      if (typeof dictationKey === "string" && window.electronAPI?.saveDictationKey) {
-        await window.electronAPI.saveDictationKey(dictationKey);
-      }
-
-      const activationMode = data?.runtime?.activationMode || localStorageData.activationMode;
-      if (
-        (activationMode === "tap" || activationMode === "push") &&
-        window.electronAPI?.saveActivationMode
-      ) {
-        await window.electronAPI.saveActivationMode(activationMode);
-      }
-
-      const licenseApiBaseUrl =
-        data?.runtime?.licenseApiBaseUrl || localStorageData.licenseApiBaseUrl;
-      if (typeof licenseApiBaseUrl === "string" && window.electronAPI?.saveLicenseApiBaseUrl) {
-        await window.electronAPI.saveLicenseApiBaseUrl(licenseApiBaseUrl);
-      }
-
-      if (window.electronAPI?.saveAllKeysToEnv) {
-        await window.electronAPI.saveAllKeysToEnv();
-      }
-
-      if (window.electronAPI?.syncStartupPreferences) {
-        const localProviderRaw = String(localStorageData.localTranscriptionProvider || "whisper");
-        const localProvider: LocalTranscriptionProvider =
-          localProviderRaw === "nvidia" || localProviderRaw === "sensevoice"
-            ? localProviderRaw
-            : "whisper";
-        const useLocalWhisperValue = String(localStorageData.useLocalWhisper || "false") === "true";
-        const reasoningProviderValue = String(localStorageData.reasoningProvider || "openai");
-
-        let model = String(localStorageData.whisperModel || "base");
-        if (localProvider === "nvidia") {
-          model = String(localStorageData.parakeetModel || "");
-        } else if (localProvider === "sensevoice") {
-          model = String(localStorageData.senseVoiceModelPath || "");
-        }
-
-        await window.electronAPI.syncStartupPreferences({
-          useLocalWhisper: useLocalWhisperValue,
-          localTranscriptionProvider: localProvider,
-          model: model || undefined,
-          senseVoiceBinaryPath:
-            localProvider === "sensevoice" && localStorageData.senseVoiceBinaryPath
-              ? String(localStorageData.senseVoiceBinaryPath)
-              : undefined,
-          reasoningProvider: reasoningProviderValue,
-          reasoningModel:
-            reasoningProviderValue === "local" && localStorageData.reasoningModel
-              ? String(localStorageData.reasoningModel)
-              : undefined,
-        });
-      }
-    },
-    []
-  );
+    }
+  }, []);
 
   const handleImportSettings = useCallback(async () => {
     if (!window.electronAPI?.importSettingsFile) return;
@@ -1412,22 +1401,25 @@ export default function SettingsPage({
       licenseStatus?.error === "LICENSE_SERVER_NOT_CONFIGURED"
         ? t("settingsPage.account.desktopLicense.currentStatusNotConfigured")
         : getLocalizedLicenseErrorDescription(licenseStatus?.error, t) ||
-        (isTrial
-          ? licenseStatus?.trialActive
-            ? t("settingsPage.account.desktopLicense.currentStatusTrialDescription", {
-              days: licenseStatus?.trialDaysLeft ?? licenseStatus?.trialDays ?? 0,
-            })
-            : t("settingsPage.account.desktopLicense.currentStatusTrialExpiredDescription")
-          : licenseStatus?.isActive
-            ? t("settingsPage.account.desktopLicense.currentStatusActiveDescription")
-            : t("settingsPage.account.desktopLicense.currentStatusDescription"));
+          (isTrial
+            ? licenseStatus?.trialActive
+              ? t("settingsPage.account.desktopLicense.currentStatusTrialDescription", {
+                  days: licenseStatus?.trialDaysLeft ?? licenseStatus?.trialDays ?? 0,
+                })
+              : t("settingsPage.account.desktopLicense.currentStatusTrialExpiredDescription")
+            : licenseStatus?.isActive
+              ? t("settingsPage.account.desktopLicense.currentStatusActiveDescription")
+              : t("settingsPage.account.desktopLicense.currentStatusDescription"));
     const currentStatusLabel = isTrial
       ? t("settingsPage.account.desktopLicense.statusLabels.trial")
       : getLicenseStatusLabel(status, t);
 
     return (
       <div className="space-y-3">
-        <SectionHeader title={t("settingsPage.account.desktopLicense.title")} description={hintDescription} />
+        <SectionHeader
+          title={t("settingsPage.account.desktopLicense.title")}
+          description={hintDescription}
+        />
         <SettingsPanel>
           <SettingsPanelRow>
             <SettingsRow
@@ -1689,7 +1681,9 @@ export default function SettingsPage({
                         } catch (error: any) {
                           showAlertDialog({
                             title: t("settingsPage.general.updates.dialogs.noUpdates.title"),
-                            description: t("settingsPage.general.updates.dialogs.noUpdates.description"),
+                            description: t(
+                              "settingsPage.general.updates.dialogs.noUpdates.description"
+                            ),
                           });
                         }
                       }}
@@ -1741,11 +1735,11 @@ export default function SettingsPage({
                             ? t("settingsPage.general.updates.openReleasePage")
                             : downloadingUpdate
                               ? t("settingsPage.general.updates.downloading", {
-                                progress: Math.round(updateDownloadProgress),
-                              })
+                                  progress: Math.round(updateDownloadProgress),
+                                })
                               : t("settingsPage.general.updates.downloadUpdate", {
-                                version: updateInfo?.version || "",
-                              })}
+                                  version: updateInfo?.version || "",
+                                })}
                         </Button>
 
                         {downloadingUpdate && (
@@ -1861,9 +1855,10 @@ export default function SettingsPage({
                             className={`
                               flex items-center gap-1 px-2.5 py-1 rounded-[5px] text-[11px] font-medium
                               transition-all duration-100
-                              ${isSelected
-                                ? "bg-background dark:bg-surface-raised text-foreground shadow-sm"
-                                : "text-muted-foreground hover:text-foreground"
+                              ${
+                                isSelected
+                                  ? "bg-background dark:bg-surface-raised text-foreground shadow-sm"
+                                  : "text-muted-foreground hover:text-foreground"
                               }
                             `}
                           >
@@ -2179,10 +2174,11 @@ export default function SettingsPage({
                         return (
                           <span
                             key={word}
-                            className={`group inline-flex items-center gap-0.5 py-0.5 rounded-[5px] text-[11px] border transition-all ${isAgentName
+                            className={`group inline-flex items-center gap-0.5 py-0.5 rounded-[5px] text-[11px] border transition-all ${
+                              isAgentName
                                 ? "pl-2 pr-2 bg-primary/10 dark:bg-primary/15 text-primary border-primary/20 dark:border-primary/30"
                                 : "pl-2 pr-1 bg-primary/5 dark:bg-primary/10 text-foreground border-border/30 dark:border-border-subtle hover:border-destructive/40 hover:bg-destructive/5"
-                              }`}
+                            }`}
                             title={
                               isAgentName
                                 ? t("settingsPage.dictionary.agentNameAutoManaged")
@@ -2370,10 +2366,11 @@ export default function SettingsPage({
                     ].map((example, i) => (
                       <div key={i} className="flex items-start gap-3">
                         <span
-                          className={`shrink-0 mt-0.5 text-[10px] font-medium uppercase tracking-wider px-1.5 py-px rounded ${example.mode === t("settingsPage.agentConfig.instructionMode")
+                          className={`shrink-0 mt-0.5 text-[10px] font-medium uppercase tracking-wider px-1.5 py-px rounded ${
+                            example.mode === t("settingsPage.agentConfig.instructionMode")
                               ? "bg-primary/10 text-primary dark:bg-primary/15"
                               : "bg-muted text-muted-foreground"
-                            }`}
+                          }`}
                         >
                           {example.mode}
                         </span>
@@ -2412,8 +2409,6 @@ export default function SettingsPage({
                 {t("settingsPage.privacy.description")}
               </p>
             </div>
-
-
 
             <SettingsPanel>
               <SettingsPanelRow>
@@ -2669,7 +2664,7 @@ export default function SettingsPage({
         onOpenChange={(open) => !open && hideAlertDialog()}
         title={alertDialog.title}
         description={alertDialog.description}
-        onOk={() => { }}
+        onOk={() => {}}
       />
 
       {renderSectionContent()}
