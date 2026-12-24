@@ -1,0 +1,44 @@
+{
+  "whisper-server-darwin-arm64": {
+    "tag": "whisper-server-v0.0.6",
+    "archive": "whisper-server-darwin-arm64.zip",
+    "entry": "whisper-server-darwin-arm64",
+    "archiveSha256": "5411f6c7d3c5858559ef11aa2b9975afb776b33c065fb18fe5a1ba4ff011b249",
+    "executableSha256": "bebd5931cc03228a3e803a62a144eba153382c92972d5359718996c55c7e3210"
+  },
+  "whisper-server-darwin-x64": {
+    "tag": "whisper-server-v0.0.6",
+    "archive": "whisper-server-darwin-x64.zip",
+    "entry": "whisper-server-darwin-x64",
+    "archiveSha256": "fc9bf5a93b437effc66786464fa8ca8c49da4e440ec2d976addfeddda4d77710",
+    "executableSha256": "bff05bc79ffc25918bb8a7e055adf3031a6cfc405d255496668f2960ea1d8063"
+  },
+  "whisper-server-linux-x64": {
+    "tag": "whisper-server-v0.0.6",
+    "archive": "whisper-server-linux-x64-cpu.zip",
+    "entry": "whisper-server-linux-x64-cpu",
+    "archiveSha256": "4589e862ea13ac9979dbbe658bb0cbae1d39b0b30ce200198c85cb2455335cdb",
+    "executableSha256": "1c9b6b98a78c5e00bc0ff7b8dccd2f0e2b966b43df7f82657edef816983d658b"
+  },
+  "whisper-server-win32-x64": {
+    "tag": "whisper-server-v0.0.6",
+    "archive": "whisper-server-win32-x64-cpu.zip",
+    "entry": "whisper-server-win32-x64-cpu.exe",
+    "archiveSha256": "6a08a12369856bf3b6be3919f13b0188795bca16f27281a07cb207f220991f1e",
+    "executableSha256": "d42fc364432f32e39da3d170c9a12094ddb0d85d7213a43030d8560402afefc5"
+  },
+  "windows-fast-paste": {
+    "tag": "windows-fast-paste-v1.0.0",
+    "archive": "windows-fast-paste-win32-x64.zip",
+    "entry": "windows-fast-paste.exe",
+    "archiveSha256": "8ec801c9a2757f003c570ca721a3b6ba063de7f8a6ca1b9e6e058044e65585b0",
+    "executableSha256": "b04ed9e848983532aff4117656df4ea0781c48040f94fc40768bd48bfd222b05"
+  },
+  "windows-key-listener": {
+    "tag": "windows-key-listener-v1.0.0",
+    "archive": "windows-key-listener-win32-x64.zip",
+    "entry": "windows-key-listener.exe",
+    "archiveSha256": "d4fa81fa2746ced38b208a476a1a4ad848cf509e3903c1aa85447f0d09f0f0b5",
+    "executableSha256": "e16e22ac71c028c9f6c752fc214743d000be2197d78f6d0e46644a97996b0739"
+  }
+}

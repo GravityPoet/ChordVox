@@ -29,14 +29,14 @@
 
 **macOS:**
 1. Open System Settings → Privacy & Security → Microphone
-2. Ensure OpenWhispr is listed and enabled
+2. Ensure ChordVox is listed and enabled
 3. If not listed, click "Grant Access" in the app to trigger the permission prompt
 4. You can also click "Open Microphone Privacy" button in the app
 
 **Windows:**
 1. Open Settings → Privacy → Microphone
 2. Ensure "Allow apps to access your microphone" is ON
-3. Ensure OpenWhispr is listed and enabled
+3. Ensure ChordVox is listed and enabled
 4. You can also click "Open Privacy Settings" button in the app
 
 **Linux:**
@@ -75,7 +75,7 @@ Usually this is needed only once per installation.
 **Fix:**
 1. Check microphone permissions (see above)
 2. Open sound settings and verify the correct input device is selected
-3. Clear caches: `rm -rf ~/.cache/whisper`
+3. Clear the ChordVox model cache: `rm -rf ~/.cache/chordvox/whisper-models`
 4. Try a different hotkey
 5. Re-run onboarding
 
@@ -98,8 +98,8 @@ Usually this is needed only once per installation.
 3. If bundled binary fails, install via package manager:
    - macOS: `brew install whisper-cpp`
    - Linux: Build from source at https://github.com/ggml-org/whisper.cpp
-4. Clear model cache: `rm -rf ~/.cache/openwhispr/whisper-models`
-5. Try cloud transcription as fallback
+4. Clear model cache: `rm -rf ~/.cache/chordvox/whisper-models`
+5. If you need a remote provider, configure your own provider and API key. ChordVox has no hosted transcription service.
 
 ### Wayland Clipboard Issues (Linux)
 
@@ -113,9 +113,9 @@ Usually this is needed only once per installation.
    - Fedora/RHEL: `sudo dnf install wl-clipboard`
    - Arch: `sudo pacman -S wl-clipboard`
 2. Ensure a paste tool is installed (`xdotool` recommended, or `wtype` for Sway/Hyprland, or `ydotool` with daemon)
-3. Restart OpenWhispr after installing
+3. Restart ChordVox after installing
 
-OpenWhispr tries clipboard methods in order: `wl-copy` (most reliable) → renderer `navigator.clipboard` → X11 fallback.
+ChordVox tries clipboard methods in order: `wl-copy` (most reliable) → renderer `navigator.clipboard` → X11 fallback.
 
 ### Windows-Specific Issues
 
@@ -131,8 +131,8 @@ For detailed diagnostics, see [DEBUG.md](DEBUG.md).
 
 1. Enable debug mode and reproduce the issue
 2. Collect diagnostic output from commands above
-3. Open an issue at https://github.com/OpenWhispr/openwhispr/issues with:
+3. Open an issue at https://github.com/GravityPoet/ChordVox/issues with:
    - OS version
-   - OpenWhispr version
+   - ChordVox version
    - Relevant log sections
    - Steps to reproduce

@@ -226,7 +226,7 @@
   "controlPanel": {
     "update": {
       "readyTitle": "更新已准备就绪",
-      "readyDescription": "点击\u201c安装更新\u201d以重启并安装最新版本。",
+      "readyDescription": "点击“安装更新”以重启并安装最新版本。",
       "problemTitle": "更新遇到问题",
       "problemDescription": "无法完成更新，请稍后再试。",
       "installTitle": "安装更新",
@@ -274,11 +274,6 @@
       "press": "按下",
       "toStart": "开始"
     },
-    "cloudMigration": {
-      "title": "欢迎使用 ChordVox Pro",
-      "description": "你的 7 天免费试用已激活！我们已将转录切换到 ChordVox 云端，以获得更快、更准确的结果。你之前的设置已保存——随时可以在设置中切换回去。",
-      "viewSettings": "查看设置"
-    },
     "aiCta": {
       "title": "用 AI 提升你的转录质量",
       "description": "在你说话的同时，自动修正语法、标点和格式。",
@@ -308,7 +303,7 @@
       "applyAndRefresh": "应用并刷新",
       "queryPrefix": "我们将查询",
       "querySuffix": "获取可用模型。",
-      "modelsReloadHint": "当你离开 URL 输入框或点击\u201c应用并刷新\u201d时，模型列表将重新加载。",
+      "modelsReloadHint": "当你离开 URL 输入框或点击“应用并刷新”时，模型列表将重新加载。",
       "bedrockEndpointHint": "默认根据 Region 自动生成，自定义端点可用于 VPC Endpoint 等场景。",
       "enterEndpoint": "请在上方输入端点 URL 以加载模型。",
       "fetchingModels": "正在从端点获取模型列表...",
@@ -501,7 +496,7 @@
       "failedUserCheck": "检查用户账户失败",
       "generic": "出了点问题，请重试。",
       "invalidCredentials": "邮箱或密码无效",
-      "plusAliasUnsupported": "不支持包含\u201c+\u201d的邮箱别名"
+      "plusAliasUnsupported": "不支持包含“+”的邮箱别名"
     },
     "getStarted": "开始使用",
     "legal": {
@@ -607,7 +602,7 @@
       "footer": "日志不包含 API Key 或敏感数据",
       "steps": {
         "0": "在启用 Debug 模式的情况下重现问题",
-        "1": "点击上方的\u201c打开日志文件夹\u201d",
+        "1": "点击上方的“打开日志文件夹”",
         "2": "将最新的日志文件附加到你的 Bug 报告中"
       },
       "title": "为技术支持分享日志"
@@ -829,7 +824,7 @@
       "view": "查看"
     },
     "test": {
-      "addressHint": "试试说\u201c{{agentName}}\u201d来测试指令模式",
+      "addressHint": "试试说“{{agentName}}”来测试指令模式",
       "aiModels": "AI 模型",
       "baseUrlMissing": "{{provider}} 的 URL 缺失，请在 AI 模型设置中添加。",
       "cleanup": "文本整理",
@@ -845,7 +840,6 @@
       "none": "无",
       "outputLabel": "输出",
       "processing": "处理中...",
-      "openwhisprCloud": "ChordVox Cloud",
       "providerLabel": "服务商",
       "run": "运行测试"
     },
@@ -854,7 +848,7 @@
       "defaultPrompt": "默认提示词",
       "modes": {
         "agent": {
-          "description": "通过\u201c{{agentName}}\u201d触发——执行命令、回答问题、撰写内容",
+          "description": "通过“{{agentName}}”触发——执行命令、回答问题、撰写内容",
           "label": "语音助手"
         },
         "cleanup": {
@@ -1085,12 +1079,12 @@
       "cleanupMode": "整理模式",
       "description": "为你的 AI 助手取个名字，这样你就能在听写时直接呼唤它",
       "dialogs": {
-        "updatedDescription": "你的助手已命名为\u201c{{name}}\u201d。说\u201cHi {{name}}\u201d然后说出指令即可使用。",
+        "updatedDescription": "你的助手已命名为“{{name}}”。说“Hi {{name}}”然后说出指令即可使用。",
         "updatedTitle": "助手名称已更新"
       },
       "examplesTitle": "示例",
       "helper": "选一个简短、说起来自然的名字",
-      "howItWorksDescription": "当你说\u201cHi {{agentName}}\u201d并跟上指令时，AI 会从整理模式切换到指令模式。没有触发短语时，它只会整理你的听写内容。",
+      "howItWorksDescription": "当你说“Hi {{agentName}}”并跟上指令时，AI 会从整理模式切换到指令模式。没有触发短语时，它只会整理你的听写内容。",
       "howItWorksTitle": "工作原理",
       "instructionMode": "指令",
       "placeholder": "例如 Jarvis、Nova、Atlas...",
@@ -1103,14 +1097,8 @@
       "description": "整理转录文本、处理指令、修正错误，同时保留你的语气风格。",
       "enableTextCleanup": "启用文本整理",
       "enableTextCleanupDescription": "AI 提升转录质量",
-      "openwhisprCloud": "ChordVox 云端",
-      "openwhisprCloudDescription": "开箱即用，无需配置。",
       "title": "AI 文本增强",
       "toasts": {
-        "switchedCloud": {
-          "description": "文本增强将使用 ChordVox 云端服务。",
-          "title": "已切换到 ChordVox 云端"
-        },
         "switchedCustom": {
           "description": "请配置你的服务商和 API Key。",
           "title": "已切换到自定义设置"
@@ -1317,8 +1305,6 @@
       "troubleshootingTitle": "问题排查"
     },
     "privacy": {
-      "cloudBackup": "云端备份",
-      "cloudBackupDescription": "将转录记录保存到云端，确保永不丢失。",
       "description": "控制日志、转录记录和分析行为。你可以随时按需关闭。",
       "transcriptionHistory": "保存转录记录",
       "transcriptionHistoryDescription": "关闭后仅执行转写与粘贴，不再保存到转录记录列表。",
@@ -1334,14 +1320,8 @@
       "customSetup": "自定义设置",
       "customSetupDescription": "使用你自己的服务商和 API Key。",
       "description": "选择 ChordVox 转录语音的方式",
-      "openwhisprCloud": "ChordVox 云端",
-      "openwhisprCloudDescription": "开箱即用，无需配置。",
       "title": "语音转文字",
       "toasts": {
-        "switchedCloud": {
-          "description": "转录将使用 ChordVox 云端服务。",
-          "title": "已切换到 ChordVox 云端"
-        },
         "switchedCustom": {
           "description": "请配置你的服务商和 API Key。",
           "title": "已切换到自定义设置"

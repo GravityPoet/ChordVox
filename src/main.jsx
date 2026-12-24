@@ -29,16 +29,16 @@ const DEFAULT_OAUTH_PROTOCOL_BY_CHANNEL = {
   production: "chordvox",
 };
 const inferredChannel = import.meta.env.DEV ? "development" : "production";
-const configuredChannel = (import.meta.env.VITE_OPENWHISPR_CHANNEL || inferredChannel)
+const configuredChannel = (import.meta.env.VITE_CHORDVOX_CHANNEL || inferredChannel)
   .trim()
   .toLowerCase();
 const APP_CHANNEL = VALID_CHANNELS.has(configuredChannel) ? configuredChannel : inferredChannel;
 const defaultOAuthProtocol =
   DEFAULT_OAUTH_PROTOCOL_BY_CHANNEL[APP_CHANNEL] || DEFAULT_OAUTH_PROTOCOL_BY_CHANNEL.production;
-const OAUTH_PROTOCOL = (import.meta.env.VITE_OPENWHISPR_PROTOCOL || defaultOAuthProtocol)
+const OAUTH_PROTOCOL = (import.meta.env.VITE_CHORDVOX_PROTOCOL || defaultOAuthProtocol)
   .trim()
   .toLowerCase();
-const OAUTH_AUTH_BRIDGE_URL = (import.meta.env.VITE_OPENWHISPR_AUTH_BRIDGE_URL || "").trim();
+const OAUTH_AUTH_BRIDGE_URL = (import.meta.env.VITE_CHORDVOX_AUTH_BRIDGE_URL || "").trim();
 
 // OAuth callback handler: when the browser redirects back from Google/Neon Auth
 // with a session verifier, redirect to the configured custom protocol so Electron
@@ -300,25 +300,18 @@ function AppRouter() {
       localStorage.getItem("authenticationSkipped") === "true" ||
       localStorage.getItem("skipAuth") === "true";
 
-    // Valid session proves prior onboarding — restore flag if localStorage was wiped
-    if (!onboardingCompleted && isSignedIn) {
-      localStorage.setItem("onboardingCompleted", "true");
-    }
-
-    const resolved = localStorage.getItem("onboardingCompleted") === "true";
-
     if (isControlPanel) {
-      if (!resolved) {
+      if (!onboardingCompleted) {
         setShowOnboarding(true);
       } else if (!isSignedIn && !authSkipped) {
         setNeedsReauth(true);
       }
     }
 
-    if (isDictationPanel && !resolved) {
+    if (isDictationPanel && !onboardingCompleted) {
       const rawStep = parseInt(localStorage.getItem("onboardingCurrentStep") || "0");
-      const currentStep = Math.max(0, Math.min(rawStep, 5));
-      if (currentStep < 4) {
+      const currentStep = Math.max(0, Math.min(rawStep, 3));
+      if (currentStep < 3) {
         window.electronAPI?.hideWindow?.();
       }
     }

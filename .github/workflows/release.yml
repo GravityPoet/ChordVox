@@ -158,7 +158,7 @@ jobs:
         env:
           GH_TOKEN: ${{ env.GH_TOKEN }}
           VITE_NEON_AUTH_URL: ${{ vars.VITE_NEON_AUTH_URL }}
-          VITE_CHORDVOX_API_URL: ${{ vars.VITE_CHORDVOX_API_URL }}
+          VITE_CHORDVOX_ACCOUNT_API_URL: ${{ vars.VITE_CHORDVOX_ACCOUNT_API_URL }}
           VITE_CHORDVOX_OAUTH_CALLBACK_URL: ${{ vars.VITE_CHORDVOX_OAUTH_CALLBACK_URL }}
 
       - name: Publish Linux artifacts directly
@@ -234,7 +234,7 @@ jobs:
         env:
           GH_TOKEN: ${{ env.GH_TOKEN }}
           VITE_NEON_AUTH_URL: ${{ vars.VITE_NEON_AUTH_URL }}
-          VITE_CHORDVOX_API_URL: ${{ vars.VITE_CHORDVOX_API_URL }}
+          VITE_CHORDVOX_ACCOUNT_API_URL: ${{ vars.VITE_CHORDVOX_ACCOUNT_API_URL }}
           VITE_CHORDVOX_OAUTH_CALLBACK_URL: ${{ vars.VITE_CHORDVOX_OAUTH_CALLBACK_URL }}
 
       - name: Publish Windows artifacts directly
@@ -357,7 +357,7 @@ jobs:
           TARGET_ARCH: ${{ matrix.arch }}
           GH_TOKEN: ${{ env.GH_TOKEN }}
           VITE_NEON_AUTH_URL: ${{ vars.VITE_NEON_AUTH_URL }}
-          VITE_CHORDVOX_API_URL: ${{ vars.VITE_CHORDVOX_API_URL }}
+          VITE_CHORDVOX_ACCOUNT_API_URL: ${{ vars.VITE_CHORDVOX_ACCOUNT_API_URL }}
           VITE_CHORDVOX_OAUTH_CALLBACK_URL: ${{ vars.VITE_CHORDVOX_OAUTH_CALLBACK_URL }}
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ steps.signing.outputs.enabled == 'true' && 'true' || 'false' }}
           CSC_KEY_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}

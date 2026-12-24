@@ -266,15 +266,6 @@ export function getReasoningModelLabel(modelId: string): string {
 }
 
 export function getModelProvider(modelId: string): string {
-  // When in OpenWhispr cloud mode, route reasoning through the cloud API
-  if (typeof localStorage !== "undefined") {
-    const cloudMode = localStorage.getItem("cloudReasoningMode");
-    const isSignedIn = localStorage.getItem("isSignedIn") === "true";
-    if (cloudMode === "openwhispr" && isSignedIn) {
-      return "openwhispr";
-    }
-  }
-
   // If the user explicitly selected "bedrock" as their provider, trust that selection.
   // Bedrock hosts many third-party models (e.g. moonshotai.kimi-k2.5, nvidia.nemotron-*)
   // whose IDs don't match any hardcoded pattern.

@@ -6,6 +6,12 @@ const crypto = require("crypto");
 const fsPromises = require("fs/promises");
 const AppUtils = require("../utils");
 const debugLogger = require("./debugLogger");
+const HOSTED_CLOUD_FEATURES_ENABLED = false;
+const hostedCloudUnavailableResponse = () => ({
+  success: false,
+  code: "HOSTED_CLOUD_UNAVAILABLE",
+  error: "ChordVox has no hosted transcription or reasoning service. Configure BYOK or local mode.",
+});
 const GnomeShortcutManager = require("./gnomeShortcut");
 const AssemblyAiStreaming = require("./assemblyAiStreaming");
 const { i18nMain, changeLanguage } = require("./i18nMain");
@@ -1632,7 +1638,7 @@ class IPCHandlers {
       }
     });
 
-    // --- ChordVox Cloud API handlers ---
+    // --- Disabled hosted-service compatibility handlers ---
 
     // In production, VITE_* env vars aren't available in the main process because
     // Vite only inlines them into the renderer bundle at build time. Load the
@@ -1646,11 +1652,10 @@ class IPCHandlers {
       return {};
     })();
 
-    const getApiUrl = () =>
-      process.env.OPENWHISPR_API_URL ||
-      process.env.VITE_OPENWHISPR_API_URL ||
-      runtimeEnv.VITE_OPENWHISPR_API_URL ||
-      "";
+    // ChordVox does not ship a hosted transcription/reasoning service. Keep
+    // this compatibility accessor empty so stale streaming handlers cannot
+    // upload audio or obtain tokens from an unfinished endpoint.
+    const getApiUrl = () => "";
 
     const getAuthUrl = () =>
       process.env.NEON_AUTH_URL ||
@@ -1711,6 +1716,7 @@ class IPCHandlers {
     };
 
     ipcMain.handle("cloud-transcribe", async (event, audioBuffer, opts = {}) => {
+      if (!HOSTED_CLOUD_FEATURES_ENABLED) return hostedCloudUnavailableResponse();
       try {
         const licenseGate = await this.checkLicenseGate();
         if (!licenseGate.allowed) {
@@ -1852,6 +1858,7 @@ class IPCHandlers {
     });
 
     ipcMain.handle("cloud-reason", async (event, text, opts = {}) => {
+      if (!HOSTED_CLOUD_FEATURES_ENABLED) return hostedCloudUnavailableResponse();
       try {
         const licenseGate = await this.checkLicenseGate();
         if (!licenseGate.allowed) {
@@ -1932,6 +1939,7 @@ class IPCHandlers {
     });
 
     ipcMain.handle("cloud-usage", async (event) => {
+      if (!HOSTED_CLOUD_FEATURES_ENABLED) return hostedCloudUnavailableResponse();
       try {
         const apiUrl = getApiUrl();
         if (!apiUrl) throw new Error("ChordVox API URL not configured");
@@ -1988,11 +1996,15 @@ class IPCHandlers {
     };
 
     ipcMain.handle("cloud-checkout", (event) =>
-      fetchStripeUrl(event, "/api/stripe/checkout", "Cloud checkout error")
+      HOSTED_CLOUD_FEATURES_ENABLED
+        ? fetchStripeUrl(event, "/api/stripe/checkout", "Cloud checkout error")
+        : hostedCloudUnavailableResponse()
     );
 
     ipcMain.handle("cloud-billing-portal", (event) =>
-      fetchStripeUrl(event, "/api/stripe/portal", "Cloud billing portal error")
+      HOSTED_CLOUD_FEATURES_ENABLED
+        ? fetchStripeUrl(event, "/api/stripe/portal", "Cloud billing portal error")
+        : hostedCloudUnavailableResponse()
     );
 
     ipcMain.handle("open-whisper-models-folder", async () => {
@@ -2036,25 +2048,25 @@ class IPCHandlers {
         // Parse lines
         const lines = envContent.split("\n");
         const logLevelIndex = lines.findIndex((line) =>
-          line.trim().startsWith("OPENWHISPR_LOG_LEVEL=")
+          line.trim().startsWith("CHORDVOX_LOG_LEVEL=")
         );
 
         if (enabled) {
           // Set to debug
           if (logLevelIndex !== -1) {
-            lines[logLevelIndex] = "OPENWHISPR_LOG_LEVEL=debug";
+            lines[logLevelIndex] = "CHORDVOX_LOG_LEVEL=debug";
           } else {
             // Add new line
             if (lines.length > 0 && lines[lines.length - 1] !== "") {
               lines.push("");
             }
             lines.push("# Debug logging setting");
-            lines.push("OPENWHISPR_LOG_LEVEL=debug");
+            lines.push("CHORDVOX_LOG_LEVEL=debug");
           }
         } else {
           // Remove or set to info
           if (logLevelIndex !== -1) {
-            lines[logLevelIndex] = "OPENWHISPR_LOG_LEVEL=info";
+            lines[logLevelIndex] = "CHORDVOX_LOG_LEVEL=info";
           }
         }
 
@@ -2062,7 +2074,7 @@ class IPCHandlers {
         fs.writeFileSync(envPath, lines.join("\n"), "utf8");
 
         // Update environment variable
-        process.env.OPENWHISPR_LOG_LEVEL = enabled ? "debug" : "info";
+        process.env.CHORDVOX_LOG_LEVEL = enabled ? "debug" : "info";
 
         // Refresh logger state
         debugLogger.refreshLogLevel();

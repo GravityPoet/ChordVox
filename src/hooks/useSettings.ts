@@ -5,7 +5,6 @@ import { API_ENDPOINTS } from "../config/constants";
 import logger from "../utils/logger";
 import { ensureAgentNameInDictionary } from "../utils/agentName";
 import i18n, { normalizeUiLanguage } from "../i18n";
-import { hasStoredByokKey } from "../utils/byokDetection";
 import type { LocalTranscriptionProvider } from "../types/electron";
 
 let _ReasoningService: typeof import("../services/ReasoningService").default | null = null;
@@ -110,9 +109,9 @@ function migratePreferredLanguage() {
 function useSettingsInternal() {
   migratePreferredLanguage();
 
-  const [useLocalWhisper, setUseLocalWhisper] = useLocalStorage("useLocalWhisper", false, {
+  const [useLocalWhisper, setUseLocalWhisper] = useLocalStorage("useLocalWhisper", true, {
     serialize: String,
-    deserialize: (value) => value === "true",
+    deserialize: (value) => value !== "false",
   });
 
   const [whisperModel, setWhisperModel] = useLocalStorage("whisperModel", "base", {
@@ -283,19 +282,19 @@ function useSettingsInternal() {
 
   const [cloudTranscriptionMode, setCloudTranscriptionMode] = useLocalStorage(
     "cloudTranscriptionMode",
-    hasStoredByokKey() ? "byok" : "openwhispr",
+    "byok",
     {
       serialize: String,
-      deserialize: String,
+      deserialize: (value) => (value === "chordvox" ? "byok" : String(value)),
     }
   );
 
   const [cloudReasoningMode, setCloudReasoningMode] = useLocalStorage(
     "cloudReasoningMode",
-    "openwhispr",
+    "byok",
     {
       serialize: String,
-      deserialize: String,
+      deserialize: (value) => (value === "chordvox" ? "byok" : String(value)),
     }
   );
 
@@ -694,7 +693,9 @@ function useSettingsInternal() {
             typeof parsed.preferredLanguage === "string" ? parsed.preferredLanguage : "auto",
           cloudTranscriptionMode:
             typeof parsed.cloudTranscriptionMode === "string"
-              ? parsed.cloudTranscriptionMode
+              ? parsed.cloudTranscriptionMode === "chordvox"
+                ? "byok"
+                : parsed.cloudTranscriptionMode
               : "byok",
           cloudTranscriptionProvider:
             typeof parsed.cloudTranscriptionProvider === "string"
@@ -714,8 +715,10 @@ function useSettingsInternal() {
             typeof parsed.reasoningProvider === "string" ? parsed.reasoningProvider : "openai",
           cloudReasoningMode:
             typeof parsed.cloudReasoningMode === "string"
-              ? parsed.cloudReasoningMode
-              : "openwhispr",
+              ? parsed.cloudReasoningMode === "chordvox"
+                ? "byok"
+                : parsed.cloudReasoningMode
+              : "byok",
         } satisfies SecondaryHotkeyProfile;
       } catch {
         return null;

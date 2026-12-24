@@ -2,10 +2,14 @@ import { getModelProvider, getCloudModel } from "../models/ModelRegistry";
 import { BaseReasoningService, ReasoningConfig } from "./BaseReasoningService";
 import { SecureCache } from "../utils/SecureCache";
 import { withRetry, createApiRetryStrategy } from "../utils/retry";
-import { API_ENDPOINTS, TOKEN_LIMITS, buildApiUrl, normalizeBaseUrl } from "../config/constants";
+import {
+  API_ENDPOINTS,
+  TOKEN_LIMITS,
+  buildApiUrl,
+  normalizeBaseUrl,
+} from "../config/constants";
 import logger from "../utils/logger";
 import { isSecureEndpoint } from "../utils/urlUtils";
-import { withSessionRefresh } from "../lib/neonAuth";
 import { signRequest } from "../utils/awsSigV4";
 
 class ReasoningService extends BaseReasoningService {
@@ -510,9 +514,6 @@ class ReasoningService extends BaseReasoningService {
           break;
         case "groq":
           result = await this.processWithGroq(text, model, agentName, config);
-          break;
-        case "openwhispr":
-          result = await this.processWithOpenWhispr(text, model, agentName, config);
           break;
         case "bedrock":
           result = await this.processWithBedrock(text, trimmedModel, agentName, config);
@@ -1114,7 +1115,7 @@ class ReasoningService extends BaseReasoningService {
     const accessKeyId = (window.localStorage?.getItem("bedrockAccessKeyId") || "").trim();
     const secretAccessKey = (window.localStorage?.getItem("bedrockSecretAccessKey") || "").trim();
     const region = (window.localStorage?.getItem("bedrockRegion") || "us-east-1").trim();
-    const sessionToken = (window.localStorage?.getItem("bedrockSessionToken") || "").trim() || undefined;
+    const bedrockSession = window.localStorage?.getItem("bedrockSessionToken")?.trim() || undefined;
 
     if (!accessKeyId || !secretAccessKey) {
       throw new Error("AWS Bedrock credentials not configured");
@@ -1163,7 +1164,7 @@ class ReasoningService extends BaseReasoningService {
         service: "bedrock",
         accessKeyId,
         secretAccessKey,
-        sessionToken,
+        sessionToken: bedrockSession,
         body: requestBody,
         headers: { "content-type": "application/json" },
       });
@@ -1231,63 +1232,6 @@ class ReasoningService extends BaseReasoningService {
         model,
         error: (error as Error).message,
         errorType: (error as Error).name,
-      });
-      throw error;
-    } finally {
-      this.isProcessing = false;
-    }
-  }
-
-  private async processWithOpenWhispr(
-    text: string,
-    model: string,
-    agentName: string | null = null,
-    config: ReasoningConfig = {}
-  ): Promise<string> {
-    logger.logReasoning("OPENWHISPR_START", { model, agentName });
-
-    if (this.isProcessing) {
-      throw new Error("Already processing a request");
-    }
-
-    this.isProcessing = true;
-
-    try {
-      const customDictionary = this.getCustomDictionary();
-      const language = this.getPreferredLanguage();
-      const locale = this.getUiLanguage();
-
-      // Use withSessionRefresh to handle AUTH_EXPIRED automatically
-      const result = await withSessionRefresh(async () => {
-        const res = await (window as any).electronAPI.cloudReason(text, {
-          model,
-          agentName,
-          customDictionary,
-          customPrompt: this.getCustomPrompt(),
-          language,
-          locale,
-        });
-
-        if (!res.success) {
-          const err: any = new Error(res.error || "ChordVox cloud reasoning failed");
-          err.code = res.code;
-          throw err;
-        }
-
-        return res;
-      });
-
-      logger.logReasoning("OPENWHISPR_SUCCESS", {
-        model: result.model,
-        provider: result.provider,
-        resultLength: result.text.length,
-      });
-
-      return result.text;
-    } catch (error) {
-      logger.logReasoning("OPENWHISPR_ERROR", {
-        model,
-        error: (error as Error).message,
       });
       throw error;
     } finally {
@@ -1380,9 +1324,6 @@ class ReasoningService extends BaseReasoningService {
         case "custom":
           // Custom endpoint can be keyless; endpoint URL is the minimum requirement.
           return !!customEndpoint;
-        case "openwhispr":
-          // OpenWhispr cloud path handles auth errors at call-time.
-          return true;
         case "auto":
         default:
           return !!(openaiKey || openrouterKey || anthropicKey || geminiKey || groqKey || localAvailable || customEndpoint);

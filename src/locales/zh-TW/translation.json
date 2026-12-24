@@ -274,11 +274,6 @@
       "press": "按下",
       "toStart": "開始"
     },
-    "cloudMigration": {
-      "title": "歡迎使用 ChordVox Pro",
-      "description": "你的 7 天免費試用已啟用！我們已將轉錄切換至 ChordVox Cloud，提供更快、更準確的結果。你之前的設定已儲存，隨時可在設定中切換回來。",
-      "viewSettings": "查看設定"
-    },
     "aiCta": {
       "title": "用 AI 增強你的轉錄品質",
       "description": "說話時自動修正文法、標點和格式。",
@@ -795,7 +790,6 @@
       "none": "無",
       "outputLabel": "輸出",
       "processing": "處理中...",
-      "openwhisprCloud": "ChordVox Cloud",
       "providerLabel": "供應商",
       "run": "執行測試"
     },
@@ -981,14 +975,8 @@
       "description": "整理轉錄文字、處理指令、修正錯誤，同時保留你的語調。",
       "enableTextCleanup": "啟用文字整理",
       "enableTextCleanupDescription": "AI 自動提升轉錄品質",
-      "openwhisprCloud": "ChordVox Cloud",
-      "openwhisprCloudDescription": "即開即用，無需設定。",
       "title": "AI 文字增強",
       "toasts": {
-        "switchedCloud": {
-          "description": "文字增強將使用 ChordVox 雲端服務。",
-          "title": "已切換至 ChordVox Cloud"
-        },
         "switchedCustom": {
           "description": "設定你自己的供應商和 API Key。",
           "title": "已切換至自訂設定"
@@ -1097,7 +1085,7 @@
             "title": "即將完成"
           },
           "checkFailed": {
-            "description": "檢查更新時發生問題。請稍後再試。",
+            "description": "檢查更新時發生問題。請稍後再試。 {{message}}",
             "title": "無法檢查更新"
           },
           "downloadFailed": {
@@ -1157,8 +1145,6 @@
       "troubleshootingTitle": "疑難排解"
     },
     "privacy": {
-      "cloudBackup": "雲端備份",
-      "cloudBackupDescription": "將轉錄記錄儲存至雲端，確保不會遺失。",
       "description": "控制哪些資料會離開你的裝置。預設全部關閉。",
       "title": "隱私權",
       "usageAnalytics": "使用分析",
@@ -1172,14 +1158,8 @@
       "customSetup": "自訂設定",
       "customSetupDescription": "使用你自己的供應商和 API Key。",
       "description": "選擇 ChordVox 轉錄語音的方式",
-      "openwhisprCloud": "ChordVox Cloud",
-      "openwhisprCloudDescription": "即開即用，無需設定。",
       "title": "語音轉文字",
       "toasts": {
-        "switchedCloud": {
-          "description": "轉錄將使用 ChordVox 雲端服務。",
-          "title": "已切換至 ChordVox Cloud"
-        },
         "switchedCustom": {
           "description": "設定你自己的供應商和 API Key。",
           "title": "已切換至自訂設定"

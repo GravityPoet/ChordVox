@@ -274,11 +274,6 @@
       "press": "Pulsa",
       "toStart": "para empezar"
     },
-    "cloudMigration": {
-      "title": "Bienvenido a ChordVox Pro",
-      "description": "Tu prueba gratuita de 7 días está activa. Cambiamos tu transcripción a ChordVox Cloud para resultados más rápidos y precisos. Tu configuración anterior se guardó: puedes volver cuando quieras en Ajustes.",
-      "viewSettings": "Ver ajustes"
-    },
     "aiCta": {
       "title": "Mejora tus transcripciones con IA",
       "description": "Corrige automáticamente gramática, puntuación y formato mientras hablas.",
@@ -489,7 +484,7 @@
     "emailStep": {
       "continueWithEmail": "Continuar con correo electrónico",
       "continueWithoutAccount": "Continuar sin cuenta",
-      "emailPlaceholder": "tu@ejemplo.com"
+      "emailPlaceholder": "tu@example.com"
     },
     "errors": {
       "accountExistsSignIn": "Ya existe una cuenta con este correo. Inicia sesión.",
@@ -795,7 +790,6 @@
       "none": "Ninguno",
       "outputLabel": "Salida",
       "processing": "Procesando...",
-      "openwhisprCloud": "ChordVox Cloud",
       "providerLabel": "Proveedor",
       "run": "Ejecutar prueba"
     },
@@ -981,14 +975,8 @@
       "description": "Corrige transcripciones, gestiona comandos y soluciona errores preservando tu tono.",
       "enableTextCleanup": "Activar corrección de texto",
       "enableTextCleanupDescription": "La IA mejora la calidad de transcripción",
-      "openwhisprCloud": "ChordVox Cloud",
-      "openwhisprCloudDescription": "Funciona de inmediato. Sin configuración necesaria.",
       "title": "Mejora de texto con IA",
       "toasts": {
-        "switchedCloud": {
-          "description": "La mejora de texto usará el servicio en la nube de ChordVox.",
-          "title": "Cambiado a ChordVox Cloud"
-        },
         "switchedCustom": {
           "description": "Configura tu propio proveedor y clave API.",
           "title": "Cambiado a configuración personalizada"
@@ -1095,7 +1083,7 @@
             "title": "Ya casi"
           },
           "checkFailed": {
-            "description": "Tuvimos problemas al buscar actualizaciones. Inténtalo más tarde.",
+            "description": "Tuvimos problemas al buscar actualizaciones. Inténtalo más tarde. {{message}}",
             "title": "No se pudieron buscar actualizaciones"
           },
           "downloadFailed": {
@@ -1155,8 +1143,6 @@
       "troubleshootingTitle": "Solución de problemas"
     },
     "privacy": {
-      "cloudBackup": "Respaldo en la nube",
-      "cloudBackupDescription": "Guarda tus transcripciones en la nube para no perderlas nunca.",
       "description": "Controla qué datos salen de tu dispositivo. Todo está desactivado por defecto.",
       "title": "Privacidad",
       "usageAnalytics": "Analíticas de uso",
@@ -1170,14 +1156,8 @@
       "customSetup": "Configuración personalizada",
       "customSetupDescription": "Usa tu propio proveedor y clave API.",
       "description": "Elige cómo ChordVox transcribe tu voz",
-      "openwhisprCloud": "ChordVox Cloud",
-      "openwhisprCloudDescription": "Funciona de inmediato. Sin configuración necesaria.",
       "title": "Voz a texto",
       "toasts": {
-        "switchedCloud": {
-          "description": "La transcripción usará el servicio en la nube de ChordVox.",
-          "title": "Cambiado a ChordVox Cloud"
-        },
         "switchedCustom": {
           "description": "Configura tu propio proveedor y clave API.",
           "title": "Cambiado a configuración personalizada"

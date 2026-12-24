@@ -5,9 +5,7 @@ const DICTIONARY_KEY = "customDictionary";
 const DEFAULT_AGENT_NAME = "ChordVox";
 const LEGACY_AGENT_NAMES = new Set([
   "ariakey",
-  "whispr",
-  "openwhispr",
-  "open whispr",
+  "chordvox",
   "moonlitvoice",
   "moonlit voice",
 ]);

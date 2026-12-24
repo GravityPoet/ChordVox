@@ -1,5 +1,10 @@
 import ReasoningService from "../services/ReasoningService";
-import { API_ENDPOINTS, buildApiUrl, normalizeBaseUrl } from "../config/constants";
+import {
+  API_ENDPOINTS,
+  HOSTED_CLOUD_FEATURES_ENABLED,
+  buildApiUrl,
+  normalizeBaseUrl,
+} from "../config/constants";
 import logger from "../utils/logger";
 import { isBuiltInMicrophone } from "../utils/audioDeviceUtils";
 import { isSecureEndpoint } from "../utils/urlUtils";
@@ -463,7 +468,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
         this.emitCallTrace("session", "start", { mode: "batch" }, { runId: trace.runId });
       }
 
-      const useLocalWhisper = this.getBooleanSetting("useLocalWhisper", false);
+      const useLocalWhisper = this.getBooleanSetting("useLocalWhisper", true);
       const localProvider = this.getStringSetting("localTranscriptionProvider", "whisper");
       const whisperModel = this.getStringSetting("whisperModel", "base");
       const parakeetModel = this.getStringSetting("parakeetModel", "parakeet-tdt-0.6b-v3");
@@ -472,15 +477,13 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
 
       const cloudTranscriptionMode = this.getStringSetting(
         "cloudTranscriptionMode",
-        hasStoredByokKey() ? "byok" : "openwhispr"
+        "byok"
       );
-      const isSignedIn = localStorage.getItem("isSignedIn") === "true";
-
-      const isOpenWhisprCloudMode = !useLocalWhisper && cloudTranscriptionMode === "openwhispr";
-      const useCloud = isOpenWhisprCloudMode && isSignedIn;
+      const isChordVoxCloudMode =
+        HOSTED_CLOUD_FEATURES_ENABLED && !useLocalWhisper && cloudTranscriptionMode === "chordvox";
       logger.debug(
         "Transcription routing",
-        { useLocalWhisper, useCloud, isSignedIn, cloudTranscriptionMode },
+        { useLocalWhisper, cloudTranscriptionMode },
         "transcription"
       );
 
@@ -530,22 +533,22 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
             "Transcription"
           );
         }
-      } else if (isOpenWhisprCloudMode) {
-        transcriptionProvider = "openwhispr-cloud";
+      } else if (isChordVoxCloudMode) {
+        transcriptionProvider = "chordvox-cloud";
         if (!isSignedIn) {
           const err = new Error(
-            "ChordVox Cloud requires sign-in. Please sign in again or switch to BYOK mode."
+            "Hosted transcription is unavailable. Configure BYOK or switch to local mode."
           );
           err.code = "AUTH_REQUIRED";
           throw err;
         }
-        activeModel = "openwhispr-cloud";
+        activeModel = "chordvox-cloud";
         this.emitCallTrace("transcription", "start", {
           transcriptionProvider,
           transcriptionModel: activeModel,
         });
         result = await withTimeout(
-          this.processWithOpenWhisprCloud(audioBlob, metadata),
+          this.processWithChordVoxCloud(audioBlob, metadata),
           TRANSCRIPTION_TIMEOUT_MS,
           "Transcription"
         );
@@ -707,7 +710,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
       }
 
       const allowOpenAIFallback = this.getBooleanSetting("allowOpenAIFallback", false);
-      const isLocalMode = this.getBooleanSetting("useLocalWhisper", false);
+    const isLocalMode = this.getBooleanSetting("useLocalWhisper", true);
 
       if (allowOpenAIFallback && isLocalMode) {
         try {
@@ -792,7 +795,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
       }
 
       const allowOpenAIFallback = this.getBooleanSetting("allowOpenAIFallback", false);
-      const isLocalMode = this.getBooleanSetting("useLocalWhisper", false);
+    const isLocalMode = this.getBooleanSetting("useLocalWhisper", true);
 
       if (allowOpenAIFallback && isLocalMode) {
         try {
@@ -872,7 +875,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
       }
 
       const allowOpenAIFallback = this.getBooleanSetting("allowOpenAIFallback", false);
-      const isLocalMode = this.getBooleanSetting("useLocalWhisper", false);
+    const isLocalMode = this.getBooleanSetting("useLocalWhisper", true);
 
       if (allowOpenAIFallback && isLocalMode) {
         try {
@@ -1414,123 +1417,12 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
     return result;
   }
 
-  async processWithOpenWhisprCloud(audioBlob, metadata = {}) {
-    if (!navigator.onLine) {
-      const err = new Error("You're offline. Cloud transcription requires an internet connection.");
-      err.code = "OFFLINE";
-      throw err;
-    }
-
-    const timings = {};
-    const language = getBaseLanguageCode(this.getStringSetting("preferredLanguage", "auto"));
-
-    const arrayBuffer = await audioBlob.arrayBuffer();
-    const opts = {};
-    if (language) opts.language = language;
-
-    const dictionaryPrompt = this.getCustomDictionaryPrompt();
-    if (dictionaryPrompt) opts.prompt = dictionaryPrompt;
-
-    // Use withSessionRefresh to handle AUTH_EXPIRED automatically
-    const transcriptionStart = performance.now();
-    const result = await withSessionRefresh(async () => {
-      const res = await window.electronAPI.cloudTranscribe(arrayBuffer, opts);
-      if (!res.success) {
-        const err = new Error(res.error || "Cloud transcription failed");
-        err.code = res.code;
-        throw err;
-      }
-      return res;
-    });
-    timings.transcriptionProcessingDurationMs = Math.round(performance.now() - transcriptionStart);
-
-    // Process with reasoning if enabled
-    let processedText = result.text;
-    const useReasoningModel = this.getBooleanSetting("useReasoningModel", true);
-    if (useReasoningModel && processedText) {
-      const reasoningStart = performance.now();
-      const agentName = localStorage.getItem("agentName") || "";
-      const cloudReasoningMode = this.getStringSetting("cloudReasoningMode", "openwhispr");
-      const reasoningModel =
-        cloudReasoningMode === "openwhispr"
-          ? "openwhispr-cloud"
-          : this.getStringSetting("reasoningModel", "");
-      const reasoningProvider =
-        cloudReasoningMode === "openwhispr"
-          ? "openwhispr-cloud"
-          : this.getStringSetting("reasoningProvider", "auto");
-
-      this.emitCallTrace("reasoning", "start", {
-        reasoningProvider,
-        reasoningModel,
-      });
-
-      try {
-        if (cloudReasoningMode === "openwhispr") {
-          const reasonResult = await withSessionRefresh(async () => {
-            const res = await window.electronAPI.cloudReason(processedText, {
-              agentName,
-              customDictionary: this.getCustomDictionaryArray(),
-              customPrompt: this.getCustomPrompt(),
-              language: this.getStringSetting("preferredLanguage", "auto"),
-              locale: localStorage.getItem("uiLanguage") || "en",
-            });
-            if (!res.success) {
-              const err = new Error(res.error || "Cloud reasoning failed");
-              err.code = res.code;
-              throw err;
-            }
-            return res;
-          });
-
-          if (reasonResult.success) {
-            processedText = reasonResult.text;
-          }
-
-          this.emitCallTrace("reasoning", "success", {
-            reasoningProvider,
-            reasoningModel: reasonResult.model || reasoningModel,
-          });
-        } else {
-          if (reasoningModel) {
-            const result = await this.processWithReasoningModel(
-              processedText,
-              reasoningModel,
-              agentName
-            );
-            if (result) {
-              processedText = result;
-            }
-            this.emitCallTrace("reasoning", "success", {
-              reasoningProvider,
-              reasoningModel,
-            });
-          }
-        }
-        timings.reasoningProcessingDurationMs = Math.round(performance.now() - reasoningStart);
-      } catch (error) {
-        this.emitCallTrace("reasoning", "error", {
-          reasoningProvider,
-          reasoningModel,
-          error: error.message,
-        });
-        throw error;
-      }
-    } else {
-      this.emitCallTrace("reasoning", "skipped", {
-        reason: useReasoningModel ? "No text for reasoning" : "Reasoning disabled",
-      });
-    }
-
-    return {
-      success: true,
-      text: processedText,
-      source: "openwhispr",
-      timings,
-      limitReached: result.limitReached,
-      wordsUsed: result.wordsUsed,
-      wordsRemaining: result.wordsRemaining,
-    };
+  async processWithChordVoxCloud() {
+    const error = new Error(
+      "ChordVox has no hosted transcription service. Configure a BYOK provider or use local mode."
+    );
+    error.code = "HOSTED_CLOUD_UNAVAILABLE";
+    throw error;
   }
 
   getCustomDictionaryArray() {
@@ -2147,16 +2039,15 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
   shouldUseStreaming(isSignedInOverride) {
     const cloudTranscriptionMode = this.getStringSetting(
       "cloudTranscriptionMode",
-      hasStoredByokKey() ? "byok" : "openwhispr"
+      "byok"
     );
-    const isSignedIn = isSignedInOverride ?? localStorage.getItem("isSignedIn") === "true";
-    const useLocalWhisper = this.getBooleanSetting("useLocalWhisper", false);
+    const useLocalWhisper = this.getBooleanSetting("useLocalWhisper", true);
     const streamingDisabled = localStorage.getItem("deepgramStreaming") === "false";
 
     return (
       !useLocalWhisper &&
-      cloudTranscriptionMode === "openwhispr" &&
-      isSignedIn &&
+      HOSTED_CLOUD_FEATURES_ENABLED && cloudTranscriptionMode === "chordvox" &&
+      false &&
       !streamingDisabled
     );
   }
@@ -2456,7 +2347,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
       } else if (error.code === "AUTH_EXPIRED" || error.code === "AUTH_REQUIRED") {
         errorTitle = "Sign-in Required";
         errorDescription =
-          "Your ChordVox Cloud session is unavailable. Please sign in again from Settings.";
+          "Hosted transcription is unavailable. Configure a provider in Settings.";
       }
 
       this.onError?.({
@@ -2587,14 +2478,14 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
     if (useReasoningModel && finalText) {
       const reasoningStart = performance.now();
       const agentName = localStorage.getItem("agentName") || "";
-      const cloudReasoningMode = this.getStringSetting("cloudReasoningMode", "openwhispr");
+      const cloudReasoningMode = this.getStringSetting("cloudReasoningMode", "byok");
       const reasoningModel =
-        cloudReasoningMode === "openwhispr"
-          ? "openwhispr-cloud"
+        cloudReasoningMode === "chordvox"
+          ? "chordvox-cloud"
           : this.getStringSetting("reasoningModel", "");
       const reasoningProvider =
-        cloudReasoningMode === "openwhispr"
-          ? "openwhispr-cloud"
+        cloudReasoningMode === "chordvox"
+          ? "chordvox-cloud"
           : this.getStringSetting("reasoningProvider", "auto");
 
       this.emitCallTrace("reasoning", "start", {
@@ -2603,7 +2494,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
       });
 
       try {
-        if (cloudReasoningMode === "openwhispr") {
+        if (cloudReasoningMode === "chordvox") {
           const reasonResult = await withSessionRefresh(async () => {
             const res = await window.electronAPI.cloudReason(finalText, {
               agentName,
@@ -2683,7 +2574,7 @@ registerProcessor("pcm-streaming-processor", PCMStreamingProcessor);
         "streaming"
       );
       try {
-        const batchResult = await this.processWithOpenWhisprCloud(fallbackBlob, {
+        const batchResult = await this.processWithChordVoxCloud(fallbackBlob, {
           durationSeconds,
         });
         if (batchResult?.text) {

@@ -274,11 +274,6 @@
       "press": "押してください",
       "toStart": "開始するには"
     },
-    "cloudMigration": {
-      "title": "ChordVox Pro へようこそ",
-      "description": "7 日間の無料トライアルが有効です！より高速で正確な文字起こしのために ChordVox Cloud に切り替えました。以前の設定は保存されています。設定からいつでも戻せます。",
-      "viewSettings": "設定を表示"
-    },
     "aiCta": {
       "title": "AI で文字起こしを向上させましょう",
       "description": "話しながら文法、句読点、書式を自動的に修正します。",
@@ -795,7 +790,6 @@
       "none": "なし",
       "outputLabel": "出力",
       "processing": "処理中...",
-      "openwhisprCloud": "ChordVox Cloud",
       "providerLabel": "プロバイダー",
       "run": "テスト実行"
     },
@@ -981,14 +975,8 @@
       "description": "文字起こしのクリーンアップ、コマンド処理、エラー修正を行いながら、あなたの話し方を維持します。",
       "enableTextCleanup": "テキスト補正を有効にする",
       "enableTextCleanupDescription": "AI が文字起こしの品質を向上",
-      "openwhisprCloud": "ChordVox Cloud",
-      "openwhisprCloudDescription": "設定不要ですぐに使えます。",
       "title": "AI テキスト補正",
       "toasts": {
-        "switchedCloud": {
-          "description": "テキスト補正に ChordVox のクラウドサービスを使用します。",
-          "title": "ChordVox Cloud に切り替えました"
-        },
         "switchedCustom": {
           "description": "独自のプロバイダーと API キーを設定してください。",
           "title": "カスタム設定に切り替えました"
@@ -1095,7 +1083,7 @@
             "title": "もうすぐです"
           },
           "checkFailed": {
-            "description": "アップデートの確認中に問題が発生しました。後でもう一度お試しください。",
+            "description": "アップデートの確認中に問題が発生しました。後でもう一度お試しください。 {{message}}",
             "title": "アップデートを確認できませんでした"
           },
           "downloadFailed": {
@@ -1155,8 +1143,6 @@
       "troubleshootingTitle": "トラブルシューティング"
     },
     "privacy": {
-      "cloudBackup": "クラウドバックアップ",
-      "cloudBackupDescription": "文字起こしをクラウドに保存してデータを失わないようにします。",
       "description": "デバイスからのデータ送信を管理します。初期設定ではすべてオフです。",
       "title": "プライバシー",
       "usageAnalytics": "使用状況の分析",
@@ -1170,14 +1156,8 @@
       "customSetup": "カスタム設定",
       "customSetupDescription": "独自のプロバイダーと API キーを使用。",
       "description": "ChordVox の音声文字起こし方法を選択",
-      "openwhisprCloud": "ChordVox Cloud",
-      "openwhisprCloudDescription": "設定不要ですぐに使えます。",
       "title": "音声テキスト変換",
       "toasts": {
-        "switchedCloud": {
-          "description": "文字起こしに ChordVox のクラウドサービスを使用します。",
-          "title": "ChordVox Cloud に切り替えました"
-        },
         "switchedCustom": {
           "description": "独自のプロバイダーと API キーを設定してください。",
           "title": "カスタム設定に切り替えました"

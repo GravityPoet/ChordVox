@@ -114,7 +114,7 @@ static int paste_via_uinput(int use_shift) {
     usetup.id.bustype = BUS_USB;
     usetup.id.vendor  = 0x1234;
     usetup.id.product = 0x5678;
-    snprintf(usetup.name, UINPUT_MAX_NAME_SIZE, "openwhispr-paste");
+    snprintf(usetup.name, UINPUT_MAX_NAME_SIZE, "chordvox-paste");
 
     if (ioctl(fd, UI_DEV_SETUP, &usetup) < 0 ||
         ioctl(fd, UI_DEV_CREATE) < 0) {

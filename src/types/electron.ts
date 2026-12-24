@@ -648,7 +648,7 @@ declare global {
       // Auth
       authClearSession?: () => Promise<void>;
 
-      // OpenWhispr Cloud API
+      // Disabled hosted-service compatibility surface
       cloudTranscribe?: (
         audioBuffer: ArrayBuffer,
         opts: { language?: string; prompt?: string }

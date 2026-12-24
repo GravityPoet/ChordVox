@@ -274,11 +274,6 @@
       "press": "Press",
       "toStart": "to start"
     },
-    "cloudMigration": {
-      "title": "Welcome to ChordVox Pro",
-      "description": "Your 7-day free trial is active! We've switched your transcription to ChordVox Cloud for faster, more accurate results. Your previous settings are saved - switch back anytime in Settings.",
-      "viewSettings": "View Settings"
-    },
     "aiCta": {
       "title": "Enhance your transcriptions with AI",
       "description": "Automatically fix grammar, punctuation, and formatting as you speak.",
@@ -845,7 +840,6 @@
       "none": "None",
       "outputLabel": "Output",
       "processing": "Processing...",
-      "openwhisprCloud": "ChordVox Cloud",
       "providerLabel": "Provider",
       "run": "Run Test"
     },
@@ -1103,14 +1097,8 @@
       "description": "Clean up transcriptions, handle commands, and fix errors while preserving your tone.",
       "enableTextCleanup": "Enable text cleanup",
       "enableTextCleanupDescription": "AI improves transcription quality",
-      "openwhisprCloud": "ChordVox Cloud",
-      "openwhisprCloudDescription": "Just works. No configuration needed.",
       "title": "AI Text Enhancement",
       "toasts": {
-        "switchedCloud": {
-          "description": "Text enhancement will use ChordVox's cloud service.",
-          "title": "Switched to ChordVox Cloud"
-        },
         "switchedCustom": {
           "description": "Configure your own provider and API key.",
           "title": "Switched to Custom Setup"
@@ -1317,8 +1305,6 @@
       "troubleshootingTitle": "Troubleshooting"
     },
     "privacy": {
-      "cloudBackup": "Cloud backup",
-      "cloudBackupDescription": "Save your transcriptions to the cloud so you never lose them.",
       "description": "Control logging, transcription history, and analytics behavior. You can turn these off at any time.",
       "transcriptionHistory": "Save transcription history",
       "transcriptionHistoryDescription": "When disabled, ChordVox will still transcribe and paste, but won't save new history entries.",
@@ -1334,14 +1320,8 @@
       "customSetup": "Custom Setup",
       "customSetupDescription": "Use your own provider and API key.",
       "description": "Choose how ChordVox transcribes your voice",
-      "openwhisprCloud": "ChordVox Cloud",
-      "openwhisprCloudDescription": "Just works. No configuration needed.",
       "title": "Speech to Text",
       "toasts": {
-        "switchedCloud": {
-          "description": "Transcription will use ChordVox's cloud service.",
-          "title": "Switched to ChordVox Cloud"
-        },
         "switchedCustom": {
           "description": "Configure your own provider and API key.",
           "title": "Switched to Custom Setup"

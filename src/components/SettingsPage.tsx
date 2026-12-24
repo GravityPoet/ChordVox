@@ -16,7 +16,6 @@ import {
   Sun,
   Moon,
   Monitor,
-  Cloud,
   Key,
   Sparkles,
   AlertTriangle,
@@ -59,7 +58,6 @@ import { useTheme } from "../hooks/useTheme";
 import type { LicenseStatusResult, LocalTranscriptionProvider } from "../types/electron";
 import logger from "../utils/logger";
 import { SettingsRow } from "./ui/SettingsSection";
-import { useUsage } from "../hooks/useUsage";
 import { cn } from "./lib/utils";
 
 export type SettingsSectionType =
@@ -265,7 +263,6 @@ function TranscriptionSection({
 }: TranscriptionSectionProps) {
   const { t, i18n } = useTranslation();
   const isCustomMode = cloudTranscriptionMode === "byok" || useLocalWhisper;
-  const isCloudMode = isSignedIn && cloudTranscriptionMode === "openwhispr" && !useLocalWhisper;
 
   return (
     <div className="space-y-4">
@@ -275,65 +272,8 @@ function TranscriptionSection({
       />
 
       {/* Mode selector */}
-      {isSignedIn && (
-        <SettingsPanel>
-          <SettingsPanelRow>
-            <button
-              onClick={() => {
-                if (!isCloudMode) {
-                  setCloudTranscriptionMode("openwhispr");
-                  setUseLocalWhisper(false);
-                  updateTranscriptionSettings({ useLocalWhisper: false });
-                  toast({
-                    title: t("settingsPage.transcription.toasts.switchedCloud.title"),
-                    description: t("settingsPage.transcription.toasts.switchedCloud.description"),
-                    variant: "success",
-                    duration: 3000,
-                  });
-                }
-              }}
-              className="w-full flex items-center gap-3 text-left cursor-pointer group"
-            >
-              <div
-                className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${isCloudMode
-                    ? "bg-primary/10 dark:bg-primary/15"
-                    : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
-                  }`}
-              >
-                <Cloud
-                  className={`w-4 h-4 transition-colors ${isCloudMode ? "text-primary" : "text-muted-foreground"
-                    }`}
-                />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-[12px] font-medium text-foreground">
-                    {t("settingsPage.transcription.openwhisprCloud")}
-                  </span>
-                  {isCloudMode && (
-                    <span className="text-[10px] font-medium text-primary bg-primary/10 dark:bg-primary/15 px-1.5 py-px rounded-sm">
-                      {t("common.active")}
-                    </span>
-                  )}
-                </div>
-                <p className="text-[11px] text-muted-foreground/80 mt-0.5">
-                  {t("settingsPage.transcription.openwhisprCloudDescription")}
-                </p>
-              </div>
-              <div
-                className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${isCloudMode
-                    ? "border-primary bg-primary"
-                    : "border-border-hover dark:border-border-subtle"
-                  }`}
-              >
-                {isCloudMode && (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />
-                  </div>
-                )}
-              </div>
-            </button>
-          </SettingsPanelRow>
+      <SettingsPanel>
+
           <SettingsPanelRow>
             <button
               onClick={() => {
@@ -391,8 +331,7 @@ function TranscriptionSection({
               </div>
             </button>
           </SettingsPanelRow>
-        </SettingsPanel>
-      )}
+      </SettingsPanel>
 
       {/* Custom Setup model picker — shown when Custom Setup is active or not signed in */}
       {(isCustomMode || !isSignedIn) && (
@@ -511,7 +450,6 @@ function AiModelsSection({
 }: AiModelsSectionProps) {
   const { t, i18n } = useTranslation();
   const isCustomMode = cloudReasoningMode === "byok";
-  const isCloudMode = isSignedIn && cloudReasoningMode === "openwhispr";
 
   return (
     <div className="space-y-4">
@@ -535,63 +473,7 @@ function AiModelsSection({
       {useReasoningModel && (
         <>
           {/* Mode selector */}
-          {isSignedIn && (
-            <SettingsPanel>
-              <SettingsPanelRow>
-                <button
-                  onClick={() => {
-                    if (!isCloudMode) {
-                      setCloudReasoningMode("openwhispr");
-                      toast({
-                        title: t("settingsPage.aiModels.toasts.switchedCloud.title"),
-                        description: t("settingsPage.aiModels.toasts.switchedCloud.description"),
-                        variant: "success",
-                        duration: 3000,
-                      });
-                    }
-                  }}
-                  className="w-full flex items-center gap-3 text-left cursor-pointer group"
-                >
-                  <div
-                    className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${isCloudMode
-                        ? "bg-primary/10 dark:bg-primary/15"
-                        : "bg-muted/60 dark:bg-surface-raised group-hover:bg-muted dark:group-hover:bg-surface-3"
-                      }`}
-                  >
-                    <Cloud
-                      className={`w-4 h-4 transition-colors ${isCloudMode ? "text-primary" : "text-muted-foreground"
-                        }`}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[12px] font-medium text-foreground">
-                        {t("settingsPage.aiModels.openwhisprCloud")}
-                      </span>
-                      {isCloudMode && (
-                        <span className="text-[10px] font-medium text-primary bg-primary/10 dark:bg-primary/15 px-1.5 py-px rounded-sm">
-                          {t("common.active")}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[11px] text-muted-foreground/80 mt-0.5">
-                      {t("settingsPage.aiModels.openwhisprCloudDescription")}
-                    </p>
-                  </div>
-                  <div
-                    className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${isCloudMode
-                        ? "border-primary bg-primary"
-                        : "border-border-hover dark:border-border-subtle"
-                      }`}
-                  >
-                    {isCloudMode && (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary-foreground" />
-                      </div>
-                    )}
-                  </div>
-                </button>
-              </SettingsPanelRow>
+          <SettingsPanel>
               <SettingsPanelRow>
                 <button
                   onClick={() => {
@@ -647,8 +529,7 @@ function AiModelsSection({
                   </div>
                 </button>
               </SettingsPanelRow>
-            </SettingsPanel>
-          )}
+          </SettingsPanel>
 
           {/* Custom Setup model picker — shown when Custom Setup is active or not signed in */}
           {(isCustomMode || !isSignedIn) && (
@@ -765,8 +646,6 @@ export default function SettingsPage({
     setAudioCuesEnabled,
     floatingIconAutoHide,
     setFloatingIconAutoHide,
-    cloudBackupEnabled,
-    setCloudBackupEnabled,
     telemetryEnabled,
     setTelemetryEnabled,
     transcriptionHistoryEnabled,
@@ -816,22 +695,6 @@ export default function SettingsPage({
     "activate" | "validate" | "clear" | null
   >(null);
   const [showLicenseKeyInput, setShowLicenseKeyInput] = useState(false);
-  const usage = useUsage();
-  const hasShownApproachingToast = useRef(false);
-  useEffect(() => {
-    if (usage?.isApproachingLimit && !hasShownApproachingToast.current) {
-      hasShownApproachingToast.current = true;
-      toast({
-        title: t("settingsPage.account.toasts.approachingLimit.title"),
-        description: t("settingsPage.account.toasts.approachingLimit.description", {
-          used: usage.wordsUsed.toLocaleString(i18n.language),
-          limit: usage.limit.toLocaleString(i18n.language),
-        }),
-        duration: 6000,
-      });
-    }
-  }, [usage?.isApproachingLimit, usage?.wordsUsed, usage?.limit, toast, t, i18n.language]);
-
   const refreshLicenseStatus = useCallback(async () => {
     if (!window.electronAPI?.licenseGetStatus) return;
     try {
@@ -1287,7 +1150,7 @@ export default function SettingsPage({
               description: t("settingsPage.developer.removeModels.failedDescription"),
             });
           } else {
-            window.dispatchEvent(new Event("openwhispr-models-cleared"));
+            window.dispatchEvent(new Event("chordvox-models-cleared"));
             showAlertDialog({
               title: t("settingsPage.developer.removeModels.successTitle"),
               description: t("settingsPage.developer.removeModels.successDescription"),
@@ -1671,23 +1534,13 @@ export default function SettingsPage({
         return (
           <div className="space-y-5">
             {renderLicensePanel()}
-            {NEON_AUTH_URL && (isLoaded && isSignedIn && user ? (
+            {NEON_AUTH_URL && isLoaded && isSignedIn && user ? (
               <>
                 <SectionHeader title={t("settingsPage.account.title")} />
                 <SettingsPanel>
                   <SettingsPanelRow>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 overflow-hidden bg-primary/10 dark:bg-primary/15">
-                        {user.image ? (
-                          <img
-                            src={user.image}
-                            alt={user.name || t("settingsPage.account.user")}
-                            className="w-10 h-10 rounded-full object-cover"
-                          />
-                        ) : (
-                          <UserCircle className="w-5 h-5 text-primary" />
-                        )}
-                      </div>
+                      <UserCircle className="h-5 w-5 text-primary" />
                       <div className="min-w-0 flex-1">
                         <p className="text-[13px] font-medium text-foreground truncate">
                           {user.name || t("settingsPage.account.user")}
@@ -1697,224 +1550,13 @@ export default function SettingsPage({
                       <Badge variant="success">{t("settingsPage.account.signedIn")}</Badge>
                     </div>
                   </SettingsPanelRow>
-                </SettingsPanel>
-
-                <SectionHeader title={t("settingsPage.account.planTitle")} />
-                {!usage || !usage.hasLoaded ? (
-                  <SettingsPanel>
-                    <SettingsPanelRow>
-                      <div className="flex items-center justify-between">
-                        <Skeleton className="h-4 w-24" />
-                        <Skeleton className="h-5 w-16 rounded-full" />
-                      </div>
-                    </SettingsPanelRow>
-                    <SettingsPanelRow>
-                      <div className="space-y-2">
-                        <Skeleton className="h-3 w-48" />
-                        <Skeleton className="h-8 w-full rounded" />
-                      </div>
-                    </SettingsPanelRow>
-                  </SettingsPanel>
-                ) : (
-                  <SettingsPanel>
-                    {usage.isPastDue && (
-                      <SettingsPanelRow>
-                        <Alert
-                          variant="warning"
-                          className="dark:bg-amber-950/50 dark:border-amber-800 dark:text-amber-200 dark:[&>svg]:text-amber-400"
-                        >
-                          <AlertTriangle className="h-4 w-4" />
-                          <AlertTitle>{t("settingsPage.account.pastDue.title")}</AlertTitle>
-                          <AlertDescription>
-                            {t("settingsPage.account.pastDue.description")}
-                          </AlertDescription>
-                        </Alert>
-                      </SettingsPanelRow>
-                    )}
-
-                    <SettingsPanelRow>
-                      <SettingsRow
-                        label={
-                          usage.isTrial
-                            ? t("settingsPage.account.planLabels.trial")
-                            : usage.isPastDue
-                              ? t("settingsPage.account.planLabels.free")
-                              : usage.isSubscribed
-                                ? t("settingsPage.account.planLabels.pro")
-                                : t("settingsPage.account.planLabels.free")
-                        }
-                        description={
-                          usage.isTrial
-                            ? t("settingsPage.account.planDescriptions.trial", {
-                              days: usage.trialDaysLeft,
-                            })
-                            : usage.isPastDue
-                              ? t("settingsPage.account.planDescriptions.pastDue", {
-                                used: usage.wordsUsed.toLocaleString(i18n.language),
-                                limit: usage.limit.toLocaleString(i18n.language),
-                              })
-                              : usage.isSubscribed
-                                ? usage.currentPeriodEnd
-                                  ? t("settingsPage.account.planDescriptions.nextBilling", {
-                                    date: new Date(usage.currentPeriodEnd).toLocaleDateString(
-                                      i18n.language,
-                                      { month: "short", day: "numeric", year: "numeric" }
-                                    ),
-                                  })
-                                  : t("settingsPage.account.planDescriptions.unlimited")
-                                : t("settingsPage.account.planDescriptions.freeUsage", {
-                                  used: usage.wordsUsed.toLocaleString(i18n.language),
-                                  limit: usage.limit.toLocaleString(i18n.language),
-                                })
-                        }
-                      >
-                        {usage.isTrial ? (
-                          <Badge variant="info">{t("settingsPage.account.badges.trial")}</Badge>
-                        ) : usage.isPastDue ? (
-                          <Badge variant="destructive">
-                            {t("settingsPage.account.badges.pastDue")}
-                          </Badge>
-                        ) : usage.isSubscribed ? (
-                          <Badge variant="success">{t("settingsPage.account.badges.pro")}</Badge>
-                        ) : usage.isOverLimit ? (
-                          <Badge variant="warning">
-                            {t("settingsPage.account.badges.limitReached")}
-                          </Badge>
-                        ) : (
-                          <Badge variant="outline">{t("settingsPage.account.badges.free")}</Badge>
-                        )}
-                      </SettingsRow>
-                    </SettingsPanelRow>
-
-                    {!usage.isSubscribed && !usage.isTrial && (
-                      <SettingsPanelRow>
-                        <div className="space-y-1.5">
-                          <Progress
-                            value={
-                              usage.limit > 0
-                                ? Math.min(100, (usage.wordsUsed / usage.limit) * 100)
-                                : 0
-                            }
-                            className={cn(
-                              "h-1.5",
-                              usage.isOverLimit
-                                ? "[&>div]:bg-destructive"
-                                : usage.isApproachingLimit
-                                  ? "[&>div]:bg-warning"
-                                  : "[&>div]:bg-primary"
-                            )}
-                          />
-                          <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                            <span className="tabular-nums">
-                              {usage.wordsUsed.toLocaleString(i18n.language)} /{" "}
-                              {usage.limit.toLocaleString(i18n.language)}
-                            </span>
-                            {usage.isApproachingLimit && (
-                              <span className="text-warning">
-                                {t("settingsPage.account.wordsRemaining", {
-                                  remaining: usage.wordsRemaining.toLocaleString(i18n.language),
-                                })}
-                              </span>
-                            )}
-                            {!usage.isApproachingLimit && !usage.isOverLimit && (
-                              <span>{t("settingsPage.account.rollingWeeklyLimit")}</span>
-                            )}
-                          </div>
-                        </div>
-                      </SettingsPanelRow>
-                    )}
-
-                    <SettingsPanelRow>
-                      {usage.isPastDue ? (
-                        <Button
-                          onClick={async () => {
-                            setIsOpeningBilling(true);
-                            try {
-                              const result = await usage.openBillingPortal();
-                              if (!result.success) {
-                                toast({
-                                  title: t("settingsPage.account.billing.couldNotOpenTitle"),
-                                  description: t(
-                                    "settingsPage.account.billing.couldNotOpenDescription"
-                                  ),
-                                  variant: "destructive",
-                                });
-                              }
-                            } finally {
-                              setIsOpeningBilling(false);
-                            }
-                          }}
-                          disabled={isOpeningBilling}
-                          size="sm"
-                          className="w-full"
-                        >
-                          {isOpeningBilling ? (
-                            <>
-                              <Loader2 size={14} className="animate-spin" />
-                              {t("settingsPage.account.billing.opening")}
-                            </>
-                          ) : (
-                            t("settingsPage.account.billing.updatePaymentMethod")
-                          )}
-                        </Button>
-                      ) : usage.isSubscribed && !usage.isTrial ? (
-                        <Button
-                          onClick={async () => {
-                            const result = await usage.openBillingPortal();
-                            if (!result.success) {
-                              toast({
-                                title: t("settingsPage.account.billing.couldNotOpenTitle"),
-                                description: t(
-                                  "settingsPage.account.billing.couldNotOpenDescription"
-                                ),
-                                variant: "destructive",
-                              });
-                            }
-                          }}
-                          variant="outline"
-                          size="sm"
-                          className="w-full"
-                          disabled={usage.checkoutLoading}
-                        >
-                          {usage.checkoutLoading
-                            ? t("settingsPage.account.billing.opening")
-                            : t("settingsPage.account.billing.manageBilling")}
-                        </Button>
-                      ) : (
-                        <Button
-                          onClick={async () => {
-                            const result = await usage.openCheckout();
-                            if (!result.success) {
-                              toast({
-                                title: t("settingsPage.account.checkout.couldNotOpenTitle"),
-                                description: t(
-                                  "settingsPage.account.checkout.couldNotOpenDescription"
-                                ),
-                                variant: "destructive",
-                              });
-                            }
-                          }}
-                          size="sm"
-                          className="w-full"
-                          disabled={usage.checkoutLoading}
-                        >
-                          {usage.checkoutLoading
-                            ? t("settingsPage.account.checkout.opening")
-                            : t("settingsPage.account.checkout.upgradeToPro")}
-                        </Button>
-                      )}
-                    </SettingsPanelRow>
-                  </SettingsPanel>
-                )}
-
-                <SettingsPanel>
                   <SettingsPanelRow>
                     <Button
                       onClick={handleSignOut}
                       variant="outline"
                       disabled={isSigningOut}
                       size="sm"
-                      className="w-full text-destructive border-destructive/30 hover:bg-destructive/10 hover:border-destructive/50"
+                      className="w-full text-destructive border-destructive/30 hover:bg-destructive/10"
                     >
                       <LogOut className="mr-1.5 h-3.5 w-3.5" />
                       {isSigningOut
@@ -1924,64 +1566,7 @@ export default function SettingsPage({
                   </SettingsPanelRow>
                 </SettingsPanel>
               </>
-            ) : isLoaded ? (
-              <>
-                <SectionHeader title={t("settingsPage.account.title")} />
-                <SettingsPanel>
-                  <SettingsPanelRow>
-                    <SettingsRow
-                      label={t("settingsPage.account.notSignedIn")}
-                      description={t("settingsPage.account.notSignedInDescription")}
-                    >
-                      <Badge variant="outline">{t("settingsPage.account.offline")}</Badge>
-                    </SettingsRow>
-                  </SettingsPanelRow>
-                </SettingsPanel>
-
-                <div className="rounded-lg border border-primary/20 dark:border-primary/15 bg-primary/3 dark:bg-primary/6 p-4">
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-md bg-primary/10 dark:bg-primary/15 flex items-center justify-center shrink-0 mt-0.5">
-                      <Sparkles className="w-4 h-4 text-primary" />
-                    </div>
-                    <div className="min-w-0 flex-1 space-y-2.5">
-                      <div>
-                        <p className="text-[13px] font-medium text-foreground">
-                          {t("settingsPage.account.trialCta.title")}
-                        </p>
-                        <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">
-                          {t("settingsPage.account.trialCta.description")}
-                        </p>
-                      </div>
-                      <Button
-                        onClick={() => {
-                          localStorage.setItem("pendingCloudMigration", "true");
-                          localStorage.setItem("onboardingCurrentStep", "0");
-                          localStorage.removeItem("onboardingCompleted");
-                          window.location.reload();
-                        }}
-                        size="sm"
-                        className="w-full"
-                      >
-                        <UserCircle className="mr-1.5 h-3.5 w-3.5" />
-                        {t("settingsPage.account.trialCta.button")}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <>
-                <SectionHeader title={t("settingsPage.account.title")} />
-                <SettingsPanel>
-                  <SettingsPanelRow>
-                    <div className="flex items-center justify-between">
-                      <Skeleton className="h-4 w-32" />
-                      <Skeleton className="h-5 w-16 rounded-full" />
-                    </div>
-                  </SettingsPanelRow>
-                </SettingsPanel>
-              </>
-            ))}
+            ) : null}
           </div>
         );
 
@@ -2828,18 +2413,7 @@ export default function SettingsPage({
               </p>
             </div>
 
-            {isSignedIn && (
-              <SettingsPanel>
-                <SettingsPanelRow>
-                  <SettingsRow
-                    label={t("settingsPage.privacy.cloudBackup")}
-                    description={t("settingsPage.privacy.cloudBackupDescription")}
-                  >
-                    <Toggle checked={cloudBackupEnabled} onChange={setCloudBackupEnabled} />
-                  </SettingsRow>
-                </SettingsPanelRow>
-              </SettingsPanel>
-            )}
+
 
             <SettingsPanel>
               <SettingsPanelRow>
