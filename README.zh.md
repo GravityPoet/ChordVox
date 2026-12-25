@@ -78,13 +78,15 @@
 
 **系统要求：** `macOS 14+（Apple 芯片 M1–M4）` · `Windows 10/11（64 位）` · `Linux x64（Ubuntu 22.04 或兼容运行库）`。无需 Python、无需绑卡、无需注册账号，下载即用。
 
-### 1. 免费下载安装包（`v1.5.146`）
+### 1. 免费下载安装包
+
+下面的下载按钮统一经过稳定的 `chordvox.com/download` 解析器，自动从最新正式 Release 里选择对应安装包。以后发布新版本时，链接不需要再改。
 
 | 操作系统 | 推荐安装包 | 其他格式 / 说明 |
 | --- | --- | --- |
-| **macOS 14+（Apple 芯片）** | [**下载推荐 DMG（`arm64`）**](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-arm64.dmg) | 把 `ChordVox.app` 拖入 `Applications`，再从 `Applications` 启动 |
-| **Windows 10 / 11（64 位）** | [**下载推荐安装版（`.exe`）**](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-Setup-1.5.146.exe) | [便携免安装版（`.exe`）](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146.exe) |
-| **Linux（64 位）** | [**下载通用 AppImage（`x86_64`）**](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-x86_64.AppImage) | [`.deb`](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-linux-amd64.deb) · [`.rpm`](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-linux-x86_64.rpm) · [`.tar.gz`](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-linux-x64.tar.gz) |
+| **macOS 14+（Apple 芯片）** | [**下载推荐 DMG（`arm64`）**](https://chordvox.com/download?platform=mac-arm64&utm_source=github&utm_medium=readme_zh&utm_campaign=quickstart) | 把 `ChordVox.app` 拖入 `Applications`，再从 `Applications` 启动 |
+| **Windows 10 / 11（64 位）** | [**下载推荐安装版（`.exe`）**](https://chordvox.com/download?platform=win&utm_source=github&utm_medium=readme_zh&utm_campaign=quickstart) | [便携免安装版（`.exe`）](https://chordvox.com/download?platform=win-portable&utm_source=github&utm_medium=readme_zh&utm_campaign=quickstart) |
+| **Linux（64 位）** | [**下载通用 AppImage（`x86_64`）**](https://chordvox.com/download?platform=linux&utm_source=github&utm_medium=readme_zh&utm_campaign=quickstart) | [最新 Release 中的 `.deb`、`.rpm` 或 `.tar.gz`](https://github.com/GravityPoet/ChordVox/releases/latest) |
 
 想自动识别系统匹配下载？可访问 [chordvox.com/download](https://chordvox.com/download?utm_source=github&utm_medium=readme_zh&utm_campaign=quickstart) 或查看 [GitHub 全部版本](https://github.com/GravityPoet/ChordVox/releases/latest)。
 

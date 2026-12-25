@@ -78,15 +78,17 @@ Full side-by-side comparisons with verified official sources: [ChordVox vs. Wisp
 
 **Prerequisites:** `macOS 14+ (Apple Silicon M1–M4)` · `Windows 10/11 (64-bit)` · `Linux x64 (Ubuntu 22.04+ compatible runtime)`. No Python, no credit card, and no account required.
 
-### 1. Download Free (`v1.5.146`)
+### 1. Download Free
+
+Each download button below goes through the stable `chordvox.com/download` resolver, which selects the matching asset from the latest published Release automatically. The links stay the same when a new version is published.
 
 | Platform | Recommended Installer | Alternative Packages |
 | --- | --- | --- |
-| **macOS 14+ (Apple Silicon)** | [**Download DMG (`arm64`)**](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-arm64.dmg) | Drag `ChordVox.app` into `Applications`, then launch from `Applications` |
-| **Windows 10 / 11 (64-bit)** | [**Download Setup (`.exe`)**](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-Setup-1.5.146.exe) | [Portable (`.exe`)](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146.exe) |
-| **Linux (64-bit)** | [**Download AppImage (`x86_64`)**](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-x86_64.AppImage) | [`.deb`](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-linux-amd64.deb) · [`.rpm`](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-linux-x86_64.rpm) · [`.tar.gz`](https://github.com/GravityPoet/ChordVox/releases/download/v1.5.146/ChordVox-1.5.146-linux-x64.tar.gz) |
+| **macOS 14+ (Apple Silicon)** | [**Download DMG (`arm64`)**](https://chordvox.com/download?platform=mac-arm64&utm_source=github&utm_medium=readme&utm_campaign=quickstart) | Drag `ChordVox.app` into `Applications`, then launch from `Applications` |
+| **Windows 10 / 11 (64-bit)** | [**Download Setup (`.exe`)**](https://chordvox.com/download?platform=win&utm_source=github&utm_medium=readme&utm_campaign=quickstart) | [Portable (`.exe`)](https://chordvox.com/download?platform=win-portable&utm_source=github&utm_medium=readme&utm_campaign=quickstart) |
+| **Linux (64-bit)** | [**Download AppImage (`x86_64`)**](https://chordvox.com/download?platform=linux&utm_source=github&utm_medium=readme&utm_campaign=quickstart) | [`.deb`, `.rpm`, or `.tar.gz` on the latest Release](https://github.com/GravityPoet/ChordVox/releases/latest) |
 
-Prefer automatic OS detection? Download at [chordvox.com/download](https://chordvox.com/download?utm_source=github&utm_medium=readme&utm_campaign=quickstart) or browse [All GitHub Releases](https://github.com/GravityPoet/ChordVox/releases/latest).
+Prefer automatic OS detection? Use [chordvox.com/download](https://chordvox.com/download?utm_source=github&utm_medium=readme&utm_campaign=quickstart) or browse [All GitHub Releases](https://github.com/GravityPoet/ChordVox/releases/latest).
 
 ### 2. Pick a Local Speech Model & Hotkey
 
